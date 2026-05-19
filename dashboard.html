@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Bloom - Dashboard</title>
+  <link rel="icon" href="Assets/UB-favicon.webp" type="image/webp">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div class="loading-screen">
+  <div class="loading-logo"><img src="Assets/UB-Logo.webp" alt="Urban Bloom"></div>
+  <div class="loading-spinner"></div>
+</div>
+
+
+
+<!-- Auth Gate -->
+<div class="auth-gate-overlay" id="authGate" style="display:none;">
+  <div class="auth-gate-box">
+    <div class="gate-icon">🌿</div>
+    <h2>Welcome to Urban Bloom</h2>
+    <p>Please sign in to access your garden dashboard, wallet, tasks, and analytics.</p>
+    <div class="auth-gate-btns">
+      <a href="login.html" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> Login</a>
+      <a href="signup.html" class="btn btn-secondary"><i class="fas fa-user-plus"></i> Sign Up</a>
+      <a href="index.html" class="btn btn-outline" style="margin-top:8px;font-size:0.85rem;padding:10px 24px;"><i class="fas fa-eye"></i> Browse as Guest</a>
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <img src="Assets/UB-Logo.webp" alt="Urban Bloom" class="nav-logo-img">
+    </a>
+    <div class="nav-links">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+      <a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+      <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+      <a href="tutorials.html"><i class="fas fa-play-circle"></i> Tutorials</a>
+      <a href="portfolio.html"><i class="fas fa-images"></i> Portfolio</a>
+      <a href="pricing.html"><i class="fas fa-tags"></i> Pricing</a>
+      <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-action-btn" title="Search"><i class="fas fa-search"></i></div>
+      <div class="nav-action-btn" title="Notifications"><i class="fas fa-bell"></i><span class="badge">3</span></div>
+      <a href="wishlist.html" class="nav-action-btn" title="Wishlist"><i class="fas fa-heart"></i><span class="badge wishlist-badge" style="display:none;">0</span></a>
+      <a href="cart.html" class="nav-action-btn" title="Cart"><i class="fas fa-shopping-cart"></i><span class="badge cart-badge">0</span></a>
+
+      <a href="dashboard.html" class="nav-action-btn" title="Profile"><i class="fas fa-user-circle"></i></a>
+
+      <div class="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-overlay"></div>
+<div class="mobile-nav">
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+  <a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+  <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+  <a href="tutorials.html"><i class="fas fa-play-circle"></i> Tutorials</a>
+  <a href="portfolio.html"><i class="fas fa-images"></i> Portfolio</a>
+  <a href="pricing.html"><i class="fas fa-tags"></i> Pricing</a>
+  <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+  <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+  <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+</div>
+
+<!-- DASHBOARD CONTENT -->
+<div id="dashContent">
+
+  <!-- Hero -->
+  <section class="dash-hero">
+    <div class="dash-hero-bg">
+      <div class="hero-circle c1"></div>
+      <div class="hero-circle c2"></div>
+    </div>
+    <div class="dash-hero-content">
+      <div class="dash-welcome">
+        <div class="dash-avatar" id="dashAvatar">UB</div>
+        <div class="dash-welcome-text">
+          <h1>Welcome, <span id="dashUserName">Gardener</span> 🌿</h1>
+          <p><span id="dashUserEmail"></span> &bull; Your garden is thriving!</p>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-secondary" id="resetTasks"><i class="fas fa-redo"></i> Reset Tasks</button>
+          <button class="btn btn-outline" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="dash-stats">
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon"><i class="fas fa-coins"></i></div>
+          <div class="dash-stat-info">
+            <strong id="statCoins">0</strong>
+            <span>Coins Earned</span>
+          </div>
+        </div>
+
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon"><i class="fas fa-seedling"></i></div>
+          <div class="dash-stat-info">
+            <strong id="statPlants">0</strong>
+            <span>Saved Plants</span>
+          </div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon"><i class="fas fa-check-circle"></i></div>
+          <div class="dash-stat-info">
+            <strong id="statTasks">0</strong>
+            <span>Tasks Done</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Main -->
+  <section class="section" style="padding-top:40px;">
+
+    <!-- Tabs -->
+    <div class="dash-tabs">
+      <button class="dash-tab active" data-tab="garden"><i class="fas fa-leaf"></i> My Garden</button>
+
+      <button class="dash-tab" data-tab="tasks"><i class="fas fa-tasks"></i> Premium Tasks</button>
+      <button class="dash-tab" data-tab="analytics"><i class="fas fa-chart-bar"></i> Analytics</button>
+      <button class="dash-tab" data-tab="weather"><i class="fas fa-cloud-sun"></i> Weather Alerts</button>
+    </div>
+
+    <!-- Tab: My Garden -->
+    <div class="dash-tab-panel active" id="panel-garden">
+      <h3 class="garden-section-title"><i class="fas fa-spa"></i> My Flowers</h3>
+      <div class="garden-grid" id="flowersList"></div>
+
+      <h3 class="garden-section-title"><i class="fas fa-seedling"></i> My Seeds</h3>
+      <div class="garden-grid" id="seedsList"></div>
+
+      <h3 class="garden-section-title"><i class="fas fa-leaf"></i> My Plants</h3>
+      <div class="garden-grid" id="plantsList"></div>
+    </div>
+
+
+
+    <!-- Tab: Tasks -->
+    <div class="dash-tab-panel" id="panel-tasks">
+      <div class="section-header" style="margin-bottom:30px;text-align:left;">
+        <span class="section-tag"><i class="fas fa-star"></i> Premium</span>
+        <h2 style="font-size:1.5rem;">Daily Garden Tasks</h2>
+        <p>Complete tasks to earn <strong>0.5 coins</strong> per task. Tasks reset daily!</p>
+      </div>
+      <div class="tasks-grid" id="tasksGrid"></div>
+    </div>
+
+    <!-- Tab: Analytics -->
+    <div class="dash-tab-panel" id="panel-analytics">
+      <div class="section-header" style="margin-bottom:30px;text-align:left;">
+        <span class="section-tag"><i class="fas fa-chart-line"></i> Insights</span>
+        <h2 style="font-size:1.5rem;">Garden Analytics</h2>
+        <p>Track your gardening progress with visual charts.</p>
+      </div>
+      <div class="analytics-grid">
+        <div class="chart-card">
+          <h4><i class="fas fa-chart-bar"></i> Plant Growth (This Week)</h4>
+          <div class="chart-canvas-wrap">
+            <canvas id="chartGrowth"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <h4><i class="fas fa-coins"></i> Coins Earned (6 Weeks)</h4>
+          <div class="chart-canvas-wrap">
+            <canvas id="chartCoins"></canvas>
+          </div>
+        </div>
+        <div class="chart-card" style="grid-column: 1 / -1;">
+          <h4><i class="fas fa-tint"></i> Watering Progress (This Week)</h4>
+          <div class="chart-canvas-wrap">
+            <canvas id="chartWater"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Weather -->
+    <div class="dash-tab-panel" id="panel-weather">
+      <div class="section-header" style="margin-bottom:30px;text-align:left;">
+        <span class="section-tag"><i class="fas fa-cloud-sun"></i> Alerts</span>
+        <h2 style="font-size:1.5rem;">Weather Alerts</h2>
+        <p>Stay informed about conditions that may affect your garden.</p>
+      </div>
+      <div class="weather-grid">
+        <div class="weather-alert-card pulse-alert">
+          <span class="alert-emoji">🔥</span>
+          <h4>Heat Warning</h4>
+          <p>Temperature may exceed 40°C this week. Move sensitive plants to shade and increase watering.</p>
+          <span class="alert-level warning">High Risk</span>
+        </div>
+        <div class="weather-alert-card">
+          <span class="alert-emoji">❄️</span>
+          <h4>Frost Warning</h4>
+          <p>Nighttime temperatures dropping to 2°C. Cover outdoor plants with frost blankets tonight.</p>
+          <span class="alert-level moderate">Moderate</span>
+        </div>
+        <div class="weather-alert-card">
+          <span class="alert-emoji">💧</span>
+          <h4>Humidity Risk</h4>
+          <p>Humidity levels at 85%. Watch for fungal infections on leaves. Improve air circulation.</p>
+          <span class="alert-level moderate">Moderate</span>
+        </div>
+        <div class="weather-alert-card">
+          <span class="alert-emoji">🌧️</span>
+          <h4>Rain Expected</h4>
+          <p>Heavy rainfall expected tomorrow. Move potted plants under cover and pause watering schedule.</p>
+          <span class="alert-level low">Low Risk</span>
+        </div>
+      </div>
+
+      <!-- Extra weather info -->
+      <div style="margin-top:32px;">
+        <div class="dash-stats">
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon"><i class="fas fa-temperature-high"></i></div>
+            <div class="dash-stat-info"><strong>34°C</strong><span>Current Temp</span></div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon"><i class="fas fa-tint"></i></div>
+            <div class="dash-stat-info"><strong>68%</strong><span>Humidity</span></div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon"><i class="fas fa-wind"></i></div>
+            <div class="dash-stat-info"><strong>12 km/h</strong><span>Wind Speed</span></div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon"><i class="fas fa-sun"></i></div>
+            <div class="dash-stat-info"><strong>UV 7</strong><span>UV Index</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo-wrap">
+        <img src="Assets/UB-favicon.webp" alt="UB" class="footer-favicon">
+        <img src="Assets/UB-Logo.webp" alt="Urban Bloom" class="footer-logo">
+      </div>
+      <p>Your AI-powered companion for smarter, greener, and more beautiful gardens. Growing the future, one plant at a time.</p>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Services</a>
+      <a href="shop.html">Shop</a>
+      <a href="tutorials.html">Tutorials</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="services.html">Plant Health Check</a>
+      <a href="services.html">Seed Analyzer</a>
+      <a href="services.html">Weather Guide</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="portfolio.html">Portfolio</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="contact.html">Help Center</a>
+      <a href="contact.html">FAQ</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="login.html">My Account</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Urban Bloom. All rights reserved. Made with 🌿 for plant lovers.</p>
+  </div>
+</footer>
+
+<!-- Chatbot -->
+<div class="chatbot-toggle"><i class="fas fa-comment-dots"></i></div>
+<div class="chatbot-window">
+  <div class="chatbot-header">
+    <h4><i class="fas fa-robot"></i> Urban Bloom AI</h4>
+    <button class="chatbot-minimize"><i class="fas fa-minus"></i></button>
+  </div>
+  <div class="chatbot-messages">
+    <div class="chat-msg bot">Welcome to your dashboard! 🌿 Need help managing your garden, wallet, or tasks?</div>
+    <div class="chat-typing"><span>.</span><span>.</span><span>.</span></div>
+  </div>
+  <div class="chatbot-input">
+    <input type="text" class="chat-input" placeholder="Ask about your garden...">
+    <button class="chat-send"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<script src="js/shared.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

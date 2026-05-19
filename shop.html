@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Bloom - Shop</title>
+  <link rel="icon" href="Assets/UB-favicon.webp" type="image/webp">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+<div class="loading-screen"><div class="loading-logo"><img src="Assets/UB-Logo.webp" alt="Urban Bloom"></div><div class="loading-spinner"></div></div>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><img src="Assets/UB-Logo.webp" alt="Urban Bloom" class="nav-logo-img"></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+      <a href="shop.html" class="active">Shop</a><a href="tutorials.html">Tutorials</a><a href="portfolio.html">Portfolio</a>
+      <a href="pricing.html">Pricing</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-action-btn" title="Search"><i class="fas fa-search"></i></div>
+      <div class="nav-action-btn" title="Notifications"><i class="fas fa-bell"></i><span class="badge">3</span></div>
+      <a href="wishlist.html" class="nav-action-btn" title="Wishlist"><i class="fas fa-heart"></i><span class="badge wishlist-badge" style="display:none;">0</span></a>
+      <a href="cart.html" class="nav-action-btn" title="Cart"><i class="fas fa-shopping-cart"></i><span class="badge cart-badge">0</span></a>
+      <a href="dashboard.html" class="nav-action-btn" title="Profile"><i class="fas fa-user-circle"></i></a>
+      <div class="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+<div class="mobile-overlay"></div>
+<div class="mobile-nav">
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+  <a href="tutorials.html"><i class="fas fa-play-circle"></i> Tutorials</a>
+  <a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a>
+  <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+  <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+  <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+</div>
+
+<!-- Dynamic Hero (changes per category) -->
+<section class="shop-hero" id="shopHero">
+  <div class="shop-hero-bg"><div class="sh-circle c1"></div><div class="sh-circle c2"></div></div>
+  <div class="shop-hero-content">
+    <span class="section-tag" id="heroTag"><i class="fas fa-store"></i> Shop</span>
+    <h1 id="heroTitle">Premium Plant Shop</h1>
+    <p id="heroDesc">Discover the finest plants, seeds, fertilizers & equipment for your garden.</p>
+    <div class="shop-hero-actions">
+      <button class="btn btn-secondary" id="openTipsBtn"><i class="fas fa-lightbulb"></i> Read Tips</button>
+    </div>
+  </div>
+</section>
+
+<!-- Category Navigation Tabs -->
+<section class="section shop-section">
+  <div class="shop-cat-nav" id="shopCatNav">
+    <button class="scn-tab active" data-cat="all"><i class="fas fa-border-all"></i><span>All</span></button>
+    <button class="scn-tab" data-cat="fruits"><i class="fas fa-apple-alt"></i><span>Fruits</span></button>
+    <button class="scn-tab" data-cat="vegetables"><i class="fas fa-carrot"></i><span>Vegetables</span></button>
+    <button class="scn-tab" data-cat="soil"><i class="fas fa-mountain"></i><span>Soil & Fertilizer</span></button>
+    <button class="scn-tab" data-cat="tools"><i class="fas fa-tools"></i><span>Tools</span></button>
+    <button class="scn-tab" data-cat="pots"><i class="fas fa-seedling"></i><span>Pots</span></button>
+    <button class="scn-tab" data-cat="accessories"><i class="fas fa-gem"></i><span>Accessories</span></button>
+    <button class="scn-tab" data-cat="books"><i class="fas fa-book"></i><span>Books</span></button>
+  </div>
+
+  <!-- Controls -->
+  <div class="shop-controls">
+    <div class="shop-search">
+      <i class="fas fa-search"></i>
+      <input type="text" id="shopSearch" placeholder="Search products...">
+    </div>
+    <div class="shop-filters">
+      <select id="priceFilter">
+        <option value="all">All Prices</option>
+        <option value="0-500">Under PKR 500</option>
+        <option value="500-1500">PKR 500 - 1,500</option>
+        <option value="1500-3000">PKR 1,500 - 3,000</option>
+        <option value="3000+">Above PKR 3,000</option>
+      </select>
+      <select id="sortBy">
+        <option value="popular">Most Popular</option>
+        <option value="newest">Newest</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Product Count & Recently Viewed -->
+  <div class="shop-info-bar">
+    <span id="productCount">0 products</span>
+    <button class="btn-text" id="recentlyViewedBtn" style="display:none;"><i class="fas fa-history"></i> Recently Viewed</button>
+  </div>
+
+  <!-- Products Grid -->
+  <div class="products-grid" id="shopProducts"></div>
+
+  <div class="shop-load-more" id="loadMoreWrap" style="display:none;">
+    <button class="btn btn-secondary" id="loadMore"><i class="fas fa-plus"></i> Load More Products</button>
+  </div>
+</section>
+
+<!-- Product Detail Modal -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal-box product-detail-modal">
+    <button class="modal-close" id="closeProductModal"><i class="fas fa-times"></i></button>
+    <div class="pd-layout" id="pdContent">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- Tips Modal -->
+<div class="tips-overlay" id="tipsOverlay">
+  <div class="tips-modal">
+    <div class="tips-modal-header">
+      <div class="tips-header-left">
+        <h2><i class="fas fa-lightbulb"></i> Gardening Tips & Techniques</h2>
+        <p>Expert advice for every category — with video tutorials.</p>
+      </div>
+      <div class="tips-header-right">
+        <div class="tips-search-wrap"><i class="fas fa-search"></i><input type="text" id="tipsSearch" placeholder="Search tips..."></div>
+        <button class="tips-close-btn" id="closeTipsBtn"><i class="fas fa-times"></i></button>
+      </div>
+    </div>
+    <div class="tips-tabs" id="tipsTabs">
+      <button class="tips-tab active" data-tip="fruits"><i class="fas fa-apple-alt"></i> Fruits</button>
+      <button class="tips-tab" data-tip="vegetables"><i class="fas fa-carrot"></i> Vegetables</button>
+      <button class="tips-tab" data-tip="soil"><i class="fas fa-mountain"></i> Soil & Fertilizer</button>
+      <button class="tips-tab" data-tip="tools"><i class="fas fa-tools"></i> Tools</button>
+      <button class="tips-tab" data-tip="pots"><i class="fas fa-seedling"></i> Pots</button>
+      <button class="tips-tab" data-tip="accessories"><i class="fas fa-gem"></i> Accessories</button>
+      <button class="tips-tab" data-tip="books"><i class="fas fa-book"></i> Books</button>
+    </div>
+    <div class="tips-body" id="tipsBody"></div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand"><div class="footer-logo-wrap"><img src="Assets/UB-favicon.webp" alt="UB" class="footer-favicon"><img src="Assets/UB-Logo.webp" alt="Urban Bloom" class="footer-logo"></div><p>Your AI-powered gardening companion.</p>
+      <div class="footer-socials"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div>
+    </div>
+    <div class="footer-col"><h4>Shop</h4><a href="shop.html?category=fruits">Fruits</a><a href="shop.html?category=vegetables">Vegetables</a><a href="shop.html?category=soil">Soil & Fertilizer</a><a href="shop.html?category=tools">Tools</a><a href="shop.html?category=pots">Pots</a><a href="shop.html?category=accessories">Accessories</a><a href="shop.html?category=books">Books</a></div>
+    <div class="footer-col"><h4>Quick Links</h4><a href="about.html">About</a><a href="tutorials.html">Tutorials</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a></div>
+    <div class="footer-col"><h4>Account</h4><a href="login.html">Login</a><a href="wishlist.html">Wishlist</a><a href="cart.html">Cart</a><a href="dashboard.html">Dashboard</a></div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2025 Urban Bloom. All rights reserved.</p></div>
+</footer>
+
+<div class="chatbot-toggle"><i class="fas fa-comment-dots"></i></div>
+<div class="chatbot-window">
+  <div class="chatbot-header"><h4><i class="fas fa-robot"></i> Urban Bloom AI</h4><button class="chatbot-minimize"><i class="fas fa-minus"></i></button></div>
+  <div class="chatbot-messages"><div class="chat-msg bot">Hi! Need help finding the perfect plant? 🌿</div><div class="chat-typing"><span>.</span><span>.</span><span>.</span></div></div>
+  <div class="chatbot-input"><input type="text" class="chat-input" placeholder="Ask me anything..."><button class="chat-send"><i class="fas fa-paper-plane"></i></button></div>
+</div>
+
+<script src="js/shared.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>

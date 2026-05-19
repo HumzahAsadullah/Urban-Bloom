@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Bloom - Smart Gardening Powered by AI</title>
+  <link rel="icon" href="Assets/UB-favicon.webp" type="image/webp">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div class="loading-screen">
+  <div class="loading-logo"><img src="Assets/UB-Logo.webp" alt="Urban Bloom"></div>
+  <div class="loading-spinner"></div>
+</div>
+
+
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><img src="Assets/UB-Logo.webp" alt="Urban Bloom" class="nav-logo-img"></a>
+    <div class="nav-links">
+      <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+      <a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+      <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+      <a href="tutorials.html"><i class="fas fa-play-circle"></i> Tutorials</a>
+      <a href="portfolio.html"><i class="fas fa-images"></i> Portfolio</a>
+      <a href="pricing.html"><i class="fas fa-tags"></i> Pricing</a>
+      <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-action-btn" title="Search"><i class="fas fa-search"></i></div>
+      <div class="nav-action-btn" title="Notifications"><i class="fas fa-bell"></i><span class="badge">3</span></div>
+      <a href="wishlist.html" class="nav-action-btn" title="Wishlist"><i class="fas fa-heart"></i><span class="badge wishlist-badge" style="display:none;">0</span></a>
+      <a href="cart.html" class="nav-action-btn" title="Cart"><i class="fas fa-shopping-cart"></i><span class="badge cart-badge">0</span></a>
+
+      <a href="dashboard.html" class="nav-action-btn" title="Profile"><i class="fas fa-user-circle"></i></a>
+
+      <div class="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-overlay"></div>
+<div class="mobile-nav">
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+  <a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+  <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+  <a href="tutorials.html"><i class="fas fa-play-circle"></i> Tutorials</a>
+  <a href="portfolio.html"><i class="fas fa-images"></i> Portfolio</a>
+  <a href="pricing.html"><i class="fas fa-tags"></i> Pricing</a>
+  <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+  <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+  <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+  <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+  <a href="signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+</div>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-bg-elements">
+    <div class="hero-circle c1"></div>
+    <div class="hero-circle c2"></div>
+    <div class="hero-circle c3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <span class="section-tag"><i class="fas fa-robot"></i> AI-Powered Platform</span>
+      <h1>Smart Gardening<br>Powered by <span class="gradient-text">AI</span></h1>
+      <p>Transform your garden with intelligent plant care, AI diagnostics, and a premium botanical marketplace. Your green journey starts here.</p>
+      <div class="hero-buttons">
+        <a href="shop.html" class="btn btn-primary"><i class="fas fa-store"></i> Explore Shop</a>
+        <a href="services.html" class="btn btn-secondary"><i class="fas fa-microscope"></i> Check My Plant</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <strong>12K+</strong>
+          <span>Plants</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <strong>5K+</strong>
+          <span>Gardeners</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <strong>98%</strong>
+          <span>Happy Users</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-slider-wrapper">
+        <!-- Nav row: ← arrow | card | → arrow -->
+        <div class="hero-slider-nav">
+          <button class="hero-slider-arrow prev" id="heroSliderPrev"><i class="fas fa-chevron-left"></i></button>
+          <div class="hero-slider glass-card">
+            <!-- Slide Track -->
+            <div class="hero-slider-track" id="heroSliderTrack">
+
+            <div class="hero-slide active">
+              <div class="plant-img-wrapper">
+                <img src="https://images.pexels.com/photos/36477236/pexels-photo-36477236.jpeg" alt="Monstera Deliciosa">
+              </div>
+              <div class="hero-card-info">
+                <h3>Monstera Deliciosa</h3>
+                <p>Indoor • Low Light</p>
+                <div class="hero-card-stats">
+                  <span><i class="fas fa-tint"></i> Weekly</span>
+                  <span><i class="fas fa-sun"></i> Indirect</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-slide">
+              <div class="plant-img-wrapper">
+                <img src="https://images.pexels.com/photos/36503865/pexels-photo-36503865.jpeg" alt="Snake Plant">
+              </div>
+              <div class="hero-card-info">
+                <h3>Snake Plant</h3>
+                <p>Indoor • Air Purifying</p>
+                <div class="hero-card-stats">
+                  <span><i class="fas fa-tint"></i> Bi-weekly</span>
+                  <span><i class="fas fa-sun"></i> Any Light</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-slide">
+              <div class="plant-img-wrapper">
+                <img src="https://images.pexels.com/photos/11299541/pexels-photo-11299541.jpeg" alt="Fiddle Leaf Fig">
+              </div>
+              <div class="hero-card-info">
+                <h3>Fiddle Leaf Fig</h3>
+                <p>Indoor • Statement Plant</p>
+                <div class="hero-card-stats">
+                  <span><i class="fas fa-tint"></i> Weekly</span>
+                  <span><i class="fas fa-sun"></i> Bright</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-slide">
+              <div class="plant-img-wrapper">
+                <img src="https://images.pexels.com/photos/36651843/pexels-photo-36651843.png" alt="Rose Bush">
+              </div>
+              <div class="hero-card-info">
+                <h3>Rose Bush</h3>
+                <p>Outdoor • Fragrant Blooms</p>
+                <div class="hero-card-stats">
+                  <span><i class="fas fa-tint"></i> Daily</span>
+                  <span><i class="fas fa-sun"></i> Full Sun</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-slide">
+              <div class="plant-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1598880940080-ff9a29891b85?w=400&h=500&fit=crop" alt="Bird of Paradise">
+              </div>
+              <div class="hero-card-info">
+                <h3>Bird of Paradise</h3>
+                <p>Tropical • Exotic Beauty</p>
+                <div class="hero-card-stats">
+                  <span><i class="fas fa-tint"></i> Weekly</span>
+                  <span><i class="fas fa-sun"></i> Bright</span>
+                </div>
+              </div>
+            </div>
+
+            </div>
+          </div>
+          <button class="hero-slider-arrow next" id="heroSliderNext"><i class="fas fa-chevron-right"></i></button>
+        </div><!-- /hero-slider-nav -->
+
+        <!-- Slider Dots -->
+        <div class="hero-slider-dots" id="heroSliderDots">
+          <span class="hero-dot active" data-idx="0"></span>
+          <span class="hero-dot" data-idx="1"></span>
+          <span class="hero-dot" data-idx="2"></span>
+          <span class="hero-dot" data-idx="3"></span>
+          <span class="hero-dot" data-idx="4"></span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="hero-slider-progress">
+          <div class="hero-slider-progress-bar"></div>
+        </div>
+
+        <!-- Slide Counter -->
+        <div class="hero-slider-counter">
+          <span id="heroSlideNum">1</span> / <span id="heroSlideTotal">5</span>
+        </div>
+      </div>
+
+      <div class="floating-badge b1 glass-card">
+        <i class="fas fa-leaf"></i>
+        <span>AI Diagnosed</span>
+      </div>
+      <div class="floating-badge b2 glass-card">
+        <i class="fas fa-check-circle"></i>
+        <span>Healthy 98%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories Section -->
+<section class="section categories-section fade-in">
+  <div class="section-header">
+    <span class="section-tag"><i class="fas fa-th-large"></i> Categories</span>
+    <h2>Browse Our Collections</h2>
+    <p>Explore our curated categories of premium plants, seeds, fertilizers, and gardening equipment.</p>
+  </div>
+  <div class="categories-grid">
+    <div class="category-card" data-category="plants">
+      <div class="cat-icon"><i class="fas fa-seedling"></i></div>
+      <h3>Plants</h3>
+      <p>Indoor, outdoor, tropical & flowering plants</p>
+      <span class="cat-count">240+ Products</span>
+    </div>
+    <div class="category-card" data-category="seeds">
+      <div class="cat-icon"><i class="fas fa-leaf"></i></div>
+      <h3>Seeds</h3>
+      <p>Vegetable, fruit & flower seeds</p>
+      <span class="cat-count">180+ Products</span>
+    </div>
+    <div class="category-card" data-category="fertilizers">
+      <div class="cat-icon"><i class="fas fa-flask"></i></div>
+      <h3>Fertilizers</h3>
+      <p>Organic, compost & liquid fertilizers</p>
+      <span class="cat-count">95+ Products</span>
+    </div>
+    <div class="category-card" data-category="equipment">
+      <div class="cat-icon"><i class="fas fa-tools"></i></div>
+      <h3>Equipment</h3>
+      <p>Pots, watering cans & garden tools</p>
+      <span class="cat-count">150+ Products</span>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products Section -->
+<section class="section featured-section fade-in">
+  <div class="section-header">
+    <span class="section-tag"><i class="fas fa-star"></i> Featured</span>
+    <h2>Top Picks For You</h2>
+    <p>Handpicked premium products loved by our gardening community.</p>
+  </div>
+  <div class="products-grid" id="featuredProducts"></div>
+</section>
+
+<!-- Features Section -->
+<section class="section features-section fade-in">
+  <div class="section-header">
+    <span class="section-tag"><i class="fas fa-magic"></i> Why Urban Bloom</span>
+    <h2>A Smarter Way to Garden</h2>
+    <p>Experience the future of gardening with AI-powered tools and premium services.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card glass-card">
+      <div class="feature-icon"><i class="fas fa-robot"></i></div>
+      <h3>AI Plant Doctor</h3>
+      <p>Upload a photo and get instant diagnosis of plant diseases, care tips, and treatment plans.</p>
+    </div>
+    <div class="feature-card glass-card">
+      <div class="feature-icon"><i class="fas fa-coins"></i></div>
+      <h3>Coin Rewards</h3>
+      <p>Earn coins by completing gardening tasks. Use them as discounts on your next purchase.</p>
+    </div>
+    <div class="feature-card glass-card">
+      <div class="feature-icon"><i class="fas fa-cloud-sun"></i></div>
+      <h3>Weather Alerts</h3>
+      <p>Get real-time weather warnings to protect your plants from heat, frost, and humidity.</p>
+    </div>
+    <div class="feature-card glass-card">
+      <div class="feature-icon"><i class="fas fa-truck"></i></div>
+      <h3>Fast Delivery</h3>
+      <p>Free delivery on orders above PKR 3,000. Plants arrive fresh and carefully packaged.</p>
+    </div>
+    <div class="feature-card glass-card">
+      <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+      <h3>Growth Tracking</h3>
+      <p>Monitor your plant's health journey with visual analytics and progress charts.</p>
+    </div>
+    <div class="feature-card glass-card">
+      <div class="feature-icon"><i class="fas fa-headset"></i></div>
+      <h3>24/7 Support</h3>
+      <p>Our AI chatbot and expert gardeners are always available to help you succeed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section testimonials-section fade-in">
+  <div class="section-header">
+    <span class="section-tag"><i class="fas fa-quote-left"></i> Testimonials</span>
+    <h2>What Gardeners Say</h2>
+    <p>Join thousands of happy plant parents who trust Urban Bloom.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card glass-card">
+      <div class="testimonial-stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      </div>
+      <p>"Urban Bloom transformed my balcony into a lush garden. The AI plant checker saved my dying rose bush!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AS</div>
+        <div>
+          <strong>Ayesha Siddiqui</strong>
+          <span>Home Gardener</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card glass-card">
+      <div class="testimonial-stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      </div>
+      <p>"The coin system is brilliant! I earn rewards by taking care of my plants and use them for discounts."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">FK</div>
+        <div>
+          <strong>Faisal Khan</strong>
+          <span>Pro Gardener</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card glass-card">
+      <div class="testimonial-stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+      </div>
+      <p>"Best plant marketplace in Pakistan! Quality products, fast delivery, and the weather alerts are incredibly helpful."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">ZA</div>
+        <div>
+          <strong>Zara Ahmed</strong>
+          <span>Plant Enthusiast</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section fade-in">
+  <div class="cta-content">
+    <h2>Start Your Green Journey Today</h2>
+    <p>Join 5,000+ gardeners who are growing smarter with Urban Bloom's AI-powered platform.</p>
+    <div class="cta-buttons">
+      <a href="signup.html" class="btn btn-primary"><i class="fas fa-user-plus"></i> Create Account</a>
+      <a href="shop.html" class="btn btn-outline" style="color:#fff;border-color:#fff;"><i class="fas fa-store"></i> Browse Shop</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo-wrap">
+        <img src="Assets/UB-favicon.webp" alt="UB" class="footer-favicon">
+        <img src="Assets/UB-Logo.webp" alt="Urban Bloom" class="footer-logo">
+      </div>
+      <p>Your AI-powered companion for smarter, greener, and more beautiful gardens. Growing the future, one plant at a time.</p>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Services</a>
+      <a href="shop.html">Shop</a>
+      <a href="tutorials.html">Tutorials</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="services.html">Plant Health Check</a>
+      <a href="services.html">Seed Analyzer</a>
+      <a href="services.html">Weather Guide</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="portfolio.html">Portfolio</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="contact.html">Help Center</a>
+      <a href="contact.html">FAQ</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="login.html">My Account</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Urban Bloom. All rights reserved. Made with 🌿 for plant lovers.</p>
+  </div>
+</footer>
+
+<!-- Chatbot -->
+<div class="chatbot-toggle"><i class="fas fa-comment-dots"></i></div>
+<div class="chatbot-window">
+  <div class="chatbot-header">
+    <h4><i class="fas fa-robot"></i> Urban Bloom AI</h4>
+    <button class="chatbot-minimize"><i class="fas fa-minus"></i></button>
+  </div>
+  <div class="chatbot-messages">
+    <div class="chat-msg bot">Hello! 🌿 I'm your Urban Bloom AI assistant. Ask me anything about gardening, plants, or our services!</div>
+    <div class="chat-typing"><span>.</span><span>.</span><span>.</span></div>
+  </div>
+  <div class="chatbot-input">
+    <input type="text" class="chat-input" placeholder="Ask about plants, watering, etc...">
+    <button class="chat-send"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<script src="js/shared.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

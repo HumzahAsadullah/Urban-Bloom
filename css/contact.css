@@ -1,0 +1,162 @@
+/* ==========================================
+   URBAN BLOOM - CONTACT PAGE STYLES
+   ========================================== */
+
+/* Hero */
+.contact-hero {
+  min-height: 46vh; display: flex; align-items: center; justify-content: center;
+  padding: 140px 40px 70px; text-align: center; position: relative; overflow: hidden;
+  background: linear-gradient(170deg, rgba(84,107,65,.07) 0%, var(--cream) 60%);
+}
+.contact-hero-bg .hero-circle { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .14; }
+.contact-hero-bg .c1 { width: 440px; height: 440px; background: #99AD7A; top: -100px; right: -60px; animation: ctPulse 9s ease-in-out infinite; }
+.contact-hero-bg .c2 { width: 320px; height: 320px; background: #DCCCAC; bottom: -50px; left: -80px; animation: ctPulse 11s ease-in-out infinite reverse; }
+@keyframes ctPulse { 0%,100%{transform:scale(1);opacity:.12}50%{transform:scale(1.18);opacity:.22} }
+.contact-hero-content { position: relative; z-index: 2; max-width: 680px; }
+.contact-hero-content h1 { font-size: 3rem; margin-bottom: 14px; line-height: 1.1; }
+.contact-hero-content p { font-size: 1.05rem; color: var(--text-light); line-height: 1.7; }
+.gradient-text { background: linear-gradient(135deg,#546B41,#99AD7A); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+/* Info Cards */
+.contact-info-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 24px;
+}
+
+.contact-info-card {
+  text-align: center; padding: 32px 20px;
+}
+.contact-info-card:hover { transform: translateY(-5px); }
+
+.ci-icon {
+  width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 16px;
+  background: linear-gradient(135deg, rgba(84,107,65,.1), rgba(153,173,122,.18));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; color: var(--primary); transition: var(--transition);
+}
+.contact-info-card:hover .ci-icon {
+  background: linear-gradient(135deg, #546B41, #6B8A50); color: #fff; transform: scale(1.1);
+}
+
+.contact-info-card h4 { font-size: 1rem; margin-bottom: 8px; }
+.contact-info-card p { font-size: .84rem; color: var(--text-light); line-height: 1.6; }
+
+/* Main Grid: Form + Map */
+.contact-main-grid {
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start;
+}
+
+/* Form */
+.contact-form-card { padding: 36px; }
+.contact-form-card h3 { font-size: 1.3rem; margin-bottom: 6px; }
+.form-subtitle { font-size: .88rem; color: var(--text-light); margin-bottom: 24px; }
+
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.contact-form-card textarea {
+  resize: vertical; min-height: 100px;
+}
+
+.form-success {
+  text-align: center; padding: 20px 0;
+}
+.success-icon { font-size: 3rem; margin-bottom: 14px; }
+.form-success h4 { font-size: 1.2rem; margin-bottom: 8px; color: var(--primary); }
+.form-success p { font-size: .88rem; color: var(--text-light); margin-bottom: 18px; line-height: 1.6; }
+
+/* Map */
+.contact-map-card { display: flex; flex-direction: column; gap: 20px; }
+
+.map-wrapper {
+  padding: 8px; overflow: hidden;
+}
+
+.map-wrapper iframe { border-radius: var(--radius-md); display: block; }
+
+/* Social Links */
+.contact-social { padding: 24px; }
+.contact-social h4 { font-size: 1rem; margin-bottom: 6px; }
+.contact-social > p { font-size: .84rem; color: var(--text-light); margin-bottom: 16px; }
+
+.social-links-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+}
+
+.social-link {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px; border-radius: var(--radius-sm);
+  background: rgba(var(--secondary-rgb), .06);
+  border: 1px solid var(--glass-border);
+  font-size: .82rem; font-weight: 600; color: var(--text-medium);
+  transition: var(--transition);
+}
+
+.social-link i { font-size: 1rem; width: 18px; text-align: center; }
+
+.social-link:hover {
+  background: var(--primary); color: #fff; border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* Live Chat Prompt */
+.live-chat-prompt {
+  display: flex; align-items: center; gap: 16px; padding: 20px;
+}
+
+.lc-icon {
+  width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, #546B41, #6B8A50);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 1.1rem;
+  animation: lcPulse 2s ease-in-out infinite;
+}
+
+@keyframes lcPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(84,107,65,.3); }
+  50% { box-shadow: 0 0 0 10px rgba(84,107,65,0); }
+}
+
+.lc-text h4 { font-size: .92rem; margin-bottom: 4px; }
+.lc-text p { font-size: .8rem; color: var(--text-light); line-height: 1.5; }
+
+/* FAQ */
+.faq-grid { max-width: 800px; margin: 0 auto; }
+
+.faq-item {
+  background: var(--glass-bg); backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border); border-radius: var(--radius-md);
+  margin-bottom: 12px; overflow: hidden; transition: var(--transition);
+}
+
+.faq-question {
+  padding: 18px 24px; display: flex; justify-content: space-between;
+  align-items: center; cursor: pointer; font-weight: 600;
+  font-size: .92rem; color: var(--text-dark); transition: var(--transition);
+  font-family: 'Poppins', sans-serif;
+}
+.faq-question:hover { color: var(--primary); }
+.faq-question i { transition: transform .3s; color: var(--secondary); }
+.faq-item.open .faq-question i { transform: rotate(180deg); }
+
+.faq-answer {
+  max-height: 0; overflow: hidden; transition: max-height .4s ease;
+  padding: 0 24px; font-size: .88rem; color: var(--text-light); line-height: 1.7;
+}
+.faq-item.open .faq-answer { max-height: 300px; padding: 0 24px 18px; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .contact-info-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-main-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .contact-hero { padding: 110px 20px 50px; }
+  .contact-hero-content h1 { font-size: 2.2rem; }
+  .contact-info-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+  .form-row-2 { grid-template-columns: 1fr; }
+  .social-links-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .social-links-row { grid-template-columns: 1fr; }
+}

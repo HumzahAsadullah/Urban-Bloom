@@ -1,0 +1,146 @@
+/* ==========================================
+   URBAN BLOOM - SERVICES PAGE STYLES
+   ========================================== */
+
+/* Hero */
+.svc-hero {
+  min-height: 48vh; display: flex; align-items: center; justify-content: center;
+  padding: 140px 40px 70px; text-align: center; position: relative; overflow: hidden;
+  background: linear-gradient(170deg, rgba(84,107,65,.07) 0%, var(--cream) 60%);
+}
+.svc-hero-bg .hero-circle { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .14; }
+.svc-hero-bg .c1 { width: 480px; height: 480px; background: #99AD7A; top: -120px; left: -80px; animation: svcPulse 9s ease-in-out infinite; }
+.svc-hero-bg .c2 { width: 360px; height: 360px; background: #DCCCAC; bottom: -60px; right: -80px; animation: svcPulse 11s ease-in-out infinite reverse; }
+@keyframes svcPulse { 0%,100%{transform:scale(1);opacity:.12}50%{transform:scale(1.18);opacity:.22} }
+.svc-hero-content { position: relative; z-index: 2; max-width: 720px; }
+.svc-hero-content h1 { font-size: 3.2rem; margin-bottom: 16px; line-height: 1.1; }
+.svc-hero-content p { font-size: 1.08rem; color: var(--text-light); line-height: 1.7; }
+.gradient-text { background: linear-gradient(135deg,#546B41,#99AD7A); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+/* Checker Grid */
+.checker-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start;
+}
+
+/* Upload Zone */
+.upload-zone { padding: 28px; }
+.upload-area {
+  border: 2px dashed var(--glass-border); border-radius: var(--radius-lg);
+  min-height: 260px; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: var(--transition); position: relative; overflow: hidden;
+}
+.upload-area:hover { border-color: var(--secondary); background: rgba(var(--secondary-rgb),.04); }
+.upload-area.dragover { border-color: var(--primary); background: rgba(var(--secondary-rgb),.08); }
+
+.upload-placeholder { text-align: center; padding: 30px; }
+.upload-placeholder i { font-size: 2.5rem; color: var(--secondary); margin-bottom: 14px; display: block; }
+.upload-placeholder h4 { font-size: 1rem; margin-bottom: 6px; }
+.upload-placeholder p { font-size: .85rem; color: var(--text-light); margin-bottom: 8px; }
+.upload-hint { font-size: .72rem; color: var(--soft); }
+
+.upload-preview { width: 100%; text-align: center; padding: 16px; }
+.upload-preview img { width: 100%; max-height: 240px; object-fit: contain; border-radius: var(--radius-md); margin-bottom: 12px; }
+
+/* Result Card */
+.result-card { padding: 28px; }
+.result-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.result-status {
+  width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; flex-shrink: 0;
+}
+.result-status.healthy { background: rgba(84,107,65,.12); color: #546B41; }
+.result-status.warning { background: rgba(224,122,95,.12); color: #E07A5F; }
+.result-status.seed-status { background: rgba(153,173,122,.15); color: #546B41; }
+.result-header h3 { font-size: 1.2rem; margin-bottom: 2px; }
+.result-health { font-size: .85rem; color: var(--secondary); font-weight: 600; }
+
+.result-details { margin-bottom: 20px; }
+.result-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 11px 0; border-bottom: 1px solid var(--glass-border);
+  font-size: .88rem;
+}
+.result-row:last-child { border-bottom: none; }
+.result-row span:first-child { color: var(--text-light); display: flex; align-items: center; gap: 8px; }
+.result-row span:first-child i { color: var(--secondary); width: 16px; text-align: center; }
+.result-row span:last-child { font-weight: 600; color: var(--text-dark); }
+
+/* Scanning animation */
+.scanning-bar {
+  height: 3px; background: linear-gradient(90deg,transparent,var(--primary),transparent);
+  position: absolute; top: 0; left: -100%; width: 100%;
+  animation: scanMove 1.5s ease-in-out infinite;
+}
+@keyframes scanMove { 0%{left:-100%}100%{left:100%} }
+
+/* Weather Tabs */
+.weather-tabs { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 32px; }
+.weather-tab {
+  padding: 10px 22px; border-radius: 60px; font-size: .84rem; font-weight: 600;
+  background: var(--glass-bg); border: 1px solid var(--glass-border); cursor: pointer;
+  transition: var(--transition); color: var(--text-medium); font-family: 'Poppins', sans-serif;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.weather-tab i { font-size: .78rem; }
+.weather-tab:hover { background: rgba(var(--secondary-rgb),.18); border-color: var(--secondary); }
+.weather-tab.active { background: linear-gradient(135deg,#546B41,#6B8A50); color: #fff; border-color: #546B41; }
+
+/* Weather Plants Grid */
+.weather-plants-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;
+}
+
+.wp-card {
+  background: var(--glass-bg); backdrop-filter: blur(14px); border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg); overflow: hidden; transition: var(--transition);
+}
+.wp-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+
+.wp-card-img { height: 180px; overflow: hidden; }
+.wp-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.wp-card:hover .wp-card-img img { transform: scale(1.06); }
+
+.wp-card-body { padding: 18px; }
+.wp-card-body h4 { font-size: .95rem; margin-bottom: 8px; }
+
+.wp-details { display: flex; flex-direction: column; gap: 6px; }
+.wp-detail {
+  display: flex; align-items: center; gap: 8px; font-size: .8rem; color: var(--text-light);
+}
+.wp-detail i { width: 16px; text-align: center; color: var(--secondary); font-size: .75rem; }
+.wp-detail strong { color: var(--text-medium); }
+
+.wp-difficulty {
+  display: inline-block; margin-top: 10px; padding: 3px 12px; border-radius: 50px;
+  font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+}
+.wp-difficulty.easy { background: rgba(84,107,65,.12); color: #546B41; }
+.wp-difficulty.medium { background: rgba(242,204,143,.25); color: #B8860B; }
+.wp-difficulty.hard { background: rgba(224,122,95,.12); color: #E07A5F; }
+
+/* All Services */
+.all-services-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+.svc-card { text-align: center; padding: 36px 24px; }
+.svc-card:hover { transform: translateY(-6px); }
+.svc-icon {
+  width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 16px;
+  background: linear-gradient(135deg,rgba(84,107,65,.1),rgba(153,173,122,.18));
+  display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--primary);
+  transition: var(--transition);
+}
+.svc-card:hover .svc-icon { background: linear-gradient(135deg,#546B41,#6B8A50); color: #fff; transform: scale(1.1) rotate(5deg); }
+.svc-card h4 { font-size: 1rem; margin-bottom: 8px; }
+.svc-card p { font-size: .82rem; color: var(--text-light); line-height: 1.55; }
+
+/* Responsive */
+@media (max-width:1024px) {
+  .checker-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+  .weather-plants-grid { grid-template-columns: repeat(2,1fr); }
+  .all-services-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width:768px) {
+  .svc-hero { padding: 110px 20px 50px; }
+  .svc-hero-content h1 { font-size: 2.2rem; }
+  .weather-plants-grid { grid-template-columns: 1fr; }
+  .all-services-grid { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; }
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Bloom - Portfolio</title>
+  <link rel="icon" href="Assets/UB-favicon.webp" type="image/webp">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+<div class="loading-screen">
+  <div class="loading-logo"><img src="Assets/UB-Logo.webp" alt="Urban Bloom"></div>
+  <div class="loading-spinner"></div>
+</div>
+
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><img src="Assets/UB-Logo.webp" alt="Urban Bloom" class="nav-logo-img"></a>
+    <div class="nav-links">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+      <a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+      <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+      <a href="tutorials.html"><i class="fas fa-play-circle"></i> Tutorials</a>
+      <a href="portfolio.html" class="active"><i class="fas fa-images"></i> Portfolio</a>
+      <a href="pricing.html"><i class="fas fa-tags"></i> Pricing</a>
+      <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-action-btn" title="Search"><i class="fas fa-search"></i></div>
+      <div class="nav-action-btn" title="Notifications"><i class="fas fa-bell"></i><span class="badge">3</span></div>
+      <a href="wishlist.html" class="nav-action-btn" title="Wishlist"><i class="fas fa-heart"></i><span class="badge wishlist-badge" style="display:none;">0</span></a>
+      <a href="cart.html" class="nav-action-btn" title="Cart"><i class="fas fa-shopping-cart"></i><span class="badge cart-badge">0</span></a>
+
+      <a href="dashboard.html" class="nav-action-btn" title="Profile"><i class="fas fa-user-circle"></i></a>
+
+      <div class="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-overlay"></div>
+<div class="mobile-nav">
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+  <a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+  <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+  <a href="tutorials.html"><i class="fas fa-play-circle"></i> Tutorials</a>
+  <a href="portfolio.html"><i class="fas fa-images"></i> Portfolio</a>
+  <a href="pricing.html"><i class="fas fa-tags"></i> Pricing</a>
+  <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+  <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+  <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+</div>
+
+<!-- Hero -->
+<section class="portfolio-hero">
+  <div class="portfolio-hero-bg">
+    <div class="hero-circle c1"></div>
+    <div class="hero-circle c2"></div>
+  </div>
+  <span class="section-tag"><i class="fas fa-images"></i> Our Work</span>
+  <h1>Garden <span class="gradient-text">Portfolio</span></h1>
+  <p>Explore stunning transformations, thriving gardens, and real results from the Urban Bloom community.</p>
+  <div class="pf-stats">
+    <div class="pf-stat"><strong>150+</strong><span>Projects</span></div>
+    <div class="pf-stat"><strong>80+</strong><span>Happy Clients</span></div>
+    <div class="pf-stat"><strong>40+</strong><span>Recoveries</span></div>
+    <div class="pf-stat"><strong>12+</strong><span>Awards</span></div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="section fade-in">
+  <div class="section-header">
+    <span class="section-tag"><i class="fas fa-th-large"></i> Gallery</span>
+    <h2>Masonry Gallery</h2>
+    <p>Click any image to view it full-screen.</p>
+  </div>
+
+  <div class="pf-filter-tabs">
+    <button class="pf-tab active" data-cat="all"><i class="fas fa-border-all"></i> All</button>
+    <button class="pf-tab" data-cat="indoor"><i class="fas fa-home"></i> Indoor</button>
+    <button class="pf-tab" data-cat="outdoor"><i class="fas fa-sun"></i> Outdoor</button>
+    <button class="pf-tab" data-cat="urban"><i class="fas fa-city"></i> Urban</button>
+    <button class="pf-tab" data-cat="greenhouse"><i class="fas fa-warehouse"></i> Greenhouse</button>
+  </div>
+
+  <div class="masonry-grid" id="masonryGrid">
+    <!-- Rendered by JS -->
+  </div>
+</section>
+
+<!-- Before / After -->
+<section class="section fade-in">
+  <div class="section-header">
+    <span class="section-tag"><i class="fas fa-exchange-alt"></i> Transformations</span>
+    <h2>Before & After</h2>
+    <p>See dramatic plant recoveries and garden makeovers powered by Urban Bloom.</p>
+  </div>
+  <div class="ba-grid" id="baGrid">
+    <!-- Rendered by JS -->
+  </div>
+</section>
+
+<!-- User Gardens -->
+<section class="section fade-in">
+  <div class="section-header">
+    <span class="section-tag"><i class="fas fa-users"></i> Community</span>
+    <h2>User Gardens</h2>
+    <p>Real gardens from real Urban Bloom members across Pakistan.</p>
+  </div>
+  <div class="user-gardens-grid" id="userGardensGrid">
+    <!-- Rendered by JS -->
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section fade-in" style="background:linear-gradient(135deg,#546B41,#3A4D2D);padding:80px 40px;text-align:center;position:relative;overflow:hidden;">
+  <div style="max-width:600px;margin:0 auto;position:relative;z-index:1;">
+    <h2 style="font-size:2rem;color:#fff;margin-bottom:14px;">Share Your Garden 🌿</h2>
+    <p style="color:rgba(255,255,255,0.72);margin-bottom:28px;font-size:1rem;">Show off your green space! Submit your garden photos and earn coins.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="contact.html" class="btn btn-primary"><i class="fas fa-camera"></i> Submit Your Garden</a>
+      <a href="shop.html" class="btn btn-outline" style="color:#fff;border-color:#fff;"><i class="fas fa-store"></i> Browse Shop</a>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox-overlay" id="lightboxOverlay">
+  <div class="lightbox-content">
+    <button class="lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></button>
+    <button class="lightbox-nav prev"><i class="fas fa-chevron-left"></i></button>
+    <button class="lightbox-nav next"><i class="fas fa-chevron-right"></i></button>
+    <img id="lightboxImg" src="" alt="Gallery Image">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo-wrap">
+        <img src="Assets/UB-favicon.webp" alt="UB" class="footer-favicon">
+        <img src="Assets/UB-Logo.webp" alt="Urban Bloom" class="footer-logo">
+      </div>
+      <p>Your AI-powered companion for smarter, greener, and more beautiful gardens.</p>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Services</a>
+      <a href="shop.html">Shop</a>
+      <a href="tutorials.html">Tutorials</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="services.html">Plant Health Check</a>
+      <a href="dashboard.html">Dashboard</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="contact.html">Help Center</a>
+      <a href="contact.html">FAQ</a>
+      <a href="#">Privacy Policy</a>
+      <a href="login.html">My Account</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Urban Bloom. All rights reserved. Made with 🌿 for plant lovers.</p>
+  </div>
+</footer>
+
+<!-- Chatbot -->
+<div class="chatbot-toggle"><i class="fas fa-comment-dots"></i></div>
+<div class="chatbot-window">
+  <div class="chatbot-header">
+    <h4><i class="fas fa-robot"></i> Urban Bloom AI</h4>
+    <button class="chatbot-minimize"><i class="fas fa-minus"></i></button>
+  </div>
+  <div class="chatbot-messages">
+    <div class="chat-msg bot">Love our portfolio? 🌿 Ask me about garden design, plant care, or how to submit your own garden!</div>
+    <div class="chat-typing"><span>.</span><span>.</span><span>.</span></div>
+  </div>
+  <div class="chatbot-input">
+    <input type="text" class="chat-input" placeholder="Ask about gardens...">
+    <button class="chat-send"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<script src="js/shared.js"></script>
+<script src="js/portfolio.js"></script>
+</body>
+</html>

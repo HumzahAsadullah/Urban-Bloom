@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Bloom - Contact Us</title>
+  <link rel="icon" href="Assets/UB-favicon.webp" type="image/webp">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+<div class="loading-screen">
+  <div class="loading-logo"><img src="Assets/UB-Logo.webp" alt="Urban Bloom"></div>
+  <div class="loading-spinner"></div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><img src="Assets/UB-Logo.webp" alt="Urban Bloom" class="nav-logo-img"></a>
+    <div class="nav-links">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+      <a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+      <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+      <a href="tutorials.html"><i class="fas fa-play-circle"></i> Tutorials</a>
+      <a href="portfolio.html"><i class="fas fa-images"></i> Portfolio</a>
+      <a href="pricing.html"><i class="fas fa-tags"></i> Pricing</a>
+      <a href="contact.html" class="active"><i class="fas fa-envelope"></i> Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-action-btn" title="Search"><i class="fas fa-search"></i></div>
+      <div class="nav-action-btn" title="Notifications"><i class="fas fa-bell"></i><span class="badge">3</span></div>
+      <a href="wishlist.html" class="nav-action-btn" title="Wishlist"><i class="fas fa-heart"></i><span class="badge wishlist-badge" style="display:none;">0</span></a>
+      <a href="cart.html" class="nav-action-btn" title="Cart"><i class="fas fa-shopping-cart"></i><span class="badge cart-badge">0</span></a>
+      <a href="dashboard.html" class="nav-action-btn" title="Profile"><i class="fas fa-user-circle"></i></a>
+      <div class="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+<div class="mobile-overlay"></div>
+<div class="mobile-nav">
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+  <a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+  <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+  <a href="tutorials.html"><i class="fas fa-play-circle"></i> Tutorials</a>
+  <a href="portfolio.html"><i class="fas fa-images"></i> Portfolio</a>
+  <a href="pricing.html"><i class="fas fa-tags"></i> Pricing</a>
+  <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+  <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+  <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+</div>
+
+<!-- Hero -->
+<section class="contact-hero">
+  <div class="contact-hero-bg"><div class="hero-circle c1"></div><div class="hero-circle c2"></div></div>
+  <div class="contact-hero-content">
+    <span class="section-tag"><i class="fas fa-envelope"></i> Get in Touch</span>
+    <h1>We'd Love to <span class="gradient-text">Hear From You</span></h1>
+    <p>Have a question, suggestion, or just want to say hello? Our team is here to help your garden grow.</p>
+  </div>
+</section>
+
+<!-- Contact Info Cards -->
+<section class="section fade-in">
+  <div class="contact-info-grid">
+    <div class="contact-info-card glass-card">
+      <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+      <h4>Visit Us</h4>
+      <p>Urban Bloom HQ<br>42 Garden Avenue, Gulberg III<br>Lahore, Pakistan</p>
+    </div>
+    <div class="contact-info-card glass-card">
+      <div class="ci-icon"><i class="fas fa-phone-alt"></i></div>
+      <h4>Call Us</h4>
+      <p>+92 300 1234567<br>+92 42 35761234<br>Mon–Sat, 9AM–6PM</p>
+    </div>
+    <div class="contact-info-card glass-card">
+      <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+      <h4>Email Us</h4>
+      <p>hello@urbanbloom.pk<br>support@urbanbloom.pk<br>We reply within 24 hours</p>
+    </div>
+    <div class="contact-info-card glass-card">
+      <div class="ci-icon"><i class="fas fa-clock"></i></div>
+      <h4>Working Hours</h4>
+      <p>Monday – Friday: 9AM – 6PM<br>Saturday: 10AM – 4PM<br>Sunday: Closed</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Form + Map -->
+<section class="section fade-in">
+  <div class="contact-main-grid">
+    <!-- Form -->
+    <div class="contact-form-card glass-card">
+      <h3><i class="fas fa-paper-plane" style="color:var(--secondary);"></i> Send a Message</h3>
+      <p class="form-subtitle">Fill out the form below and we'll get back to you as soon as possible.</p>
+      <form id="contactForm">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label><i class="fas fa-user"></i> Full Name</label>
+            <input type="text" id="contactName" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-envelope"></i> Email</label>
+            <input type="email" id="contactEmail" placeholder="you@email.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-phone"></i> Phone (optional)</label>
+          <input type="tel" id="contactPhone" placeholder="+92 300 1234567">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-tag"></i> Subject</label>
+          <select id="contactSubject">
+            <option value="">Select a topic...</option>
+            <option value="general">General Inquiry</option>
+            <option value="order">Order Issue</option>
+            <option value="plant">Plant Care Question</option>
+            <option value="technical">Technical Support</option>
+            <option value="partnership">Partnership / Business</option>
+            <option value="feedback">Feedback / Suggestion</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-comment-dots"></i> Message</label>
+          <textarea id="contactMessage" rows="5" placeholder="Tell us how we can help..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full"><i class="fas fa-paper-plane"></i> Send Message</button>
+      </form>
+      <div class="form-success" id="formSuccess" style="display:none;">
+        <div class="success-icon">✅</div>
+        <h4>Message Sent!</h4>
+        <p>Thanks for reaching out. We'll reply within 24 hours to your email.</p>
+        <button class="btn btn-secondary" id="sendAnother"><i class="fas fa-redo"></i> Send Another</button>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div class="contact-map-card">
+      <div class="map-wrapper glass-card">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d54332.17298685129!2d74.30095684856488!3d31.520370428498986!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39190483e58107d9%3A0xc23abe6ccc7e2462!2sLahore%2C%20Punjab%2C%20Pakistan!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s"
+          width="100%" height="320" style="border:0;border-radius:var(--radius-lg);" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <!-- Social Links -->
+      <div class="contact-social glass-card">
+        <h4>Follow Us</h4>
+        <p>Stay connected for gardening tips, new arrivals, and community updates.</p>
+        <div class="social-links-row">
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i><span>Facebook</span></a>
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i><span>Instagram</span></a>
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i><span>Twitter</span></a>
+          <a href="#" class="social-link"><i class="fab fa-youtube"></i><span>YouTube</span></a>
+          <a href="#" class="social-link"><i class="fab fa-tiktok"></i><span>TikTok</span></a>
+          <a href="#" class="social-link"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
+        </div>
+      </div>
+
+      <!-- Live Chat Prompt -->
+      <div class="live-chat-prompt glass-card">
+        <div class="lc-icon"><i class="fas fa-comment-dots"></i></div>
+        <div class="lc-text">
+          <h4>Prefer Live Chat?</h4>
+          <p>Click the chat bubble in the bottom-right corner for instant AI-powered help.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section fade-in">
+  <div class="section-header">
+    <span class="section-tag"><i class="fas fa-question-circle"></i> FAQ</span>
+    <h2>Frequently Asked Questions</h2>
+    <p>Quick answers to the most common questions.</p>
+  </div>
+  <div class="faq-grid">
+    <div class="faq-item">
+      <div class="faq-question"><span>How do I track my order?</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">Once your order ships, you'll receive a tracking link via email. You can also check your order status in the Dashboard under your profile.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question"><span>Do you deliver outside Lahore?</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">Yes! We deliver across all major cities in Pakistan. Delivery typically takes 2–5 business days depending on your location. Free delivery on orders above PKR 3,000.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question"><span>What if my plant arrives damaged?</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">We guarantee plant health on delivery. If your plant arrives damaged, send us a photo within 24 hours at support@urbanbloom.pk and we'll send a free replacement.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question"><span>How does the coin system work?</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">Earn 0.5 coins per completed garden task. Collect 100 coins to convert to PKR 1,000. Use coins as discounts at checkout (1 coin per PKR 5,000 spent, minimum PKR 5,000 order).</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question"><span>Can I return a product?</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">Equipment and tools can be returned within 7 days if unused and in original packaging. Plants and seeds are non-returnable due to their perishable nature, but we offer replacements for damaged items.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question"><span>How do I cancel my subscription?</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">Go to your Dashboard, click on your profile, and select "Manage Subscription." You can cancel anytime — access continues until the end of your billing period. No cancellation fees.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question"><span>Is the AI Plant Checker accurate?</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">Our AI achieves 92% accuracy on common plant diseases and identification. For best results, upload a clear, well-lit photo of the affected area. Always consult a local expert for critical cases.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question"><span>Do you offer corporate / bulk orders?</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">Absolutely! We offer bulk pricing for offices, events, and commercial landscaping projects. Email us at hello@urbanbloom.pk with your requirements for a custom quote.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section fade-in" style="background:linear-gradient(135deg,#546B41,#3A4D2D);padding:80px 40px;text-align:center;overflow:hidden;position:relative;">
+  <div style="max-width:600px;margin:0 auto;position:relative;z-index:1;">
+    <h2 style="font-size:2rem;color:#fff;margin-bottom:14px;">Still Have Questions? 🌿</h2>
+    <p style="color:rgba(255,255,255,.72);margin-bottom:28px;">Our AI chatbot is available 24/7, or reach out through the form above.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="shop.html" class="btn btn-primary"><i class="fas fa-store"></i> Visit Shop</a>
+      <a href="about.html" class="btn btn-outline" style="color:#fff;border-color:#fff;"><i class="fas fa-info-circle"></i> About Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo-wrap">
+        <img src="Assets/UB-favicon.webp" alt="UB" class="footer-favicon">
+        <img src="Assets/UB-Logo.webp" alt="Urban Bloom" class="footer-logo">
+      </div>
+      <p>Your AI-powered companion for smarter, greener, and more beautiful gardens.</p>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><a href="about.html">About</a><a href="services.html">Services</a><a href="shop.html">Shop</a><a href="tutorials.html">Tutorials</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a></div>
+    <div class="footer-col"><h4>Services</h4><a href="services.html">Plant Health Check</a><a href="services.html">Seed Analyzer</a><a href="dashboard.html">Dashboard</a><a href="portfolio.html">Portfolio</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="contact.html">Help Center</a><a href="#">FAQ</a><a href="#">Privacy Policy</a><a href="login.html">My Account</a></div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2025 Urban Bloom. All rights reserved. Made with 🌿 for plant lovers.</p></div>
+</footer>
+
+<!-- Chatbot -->
+<div class="chatbot-toggle"><i class="fas fa-comment-dots"></i></div>
+<div class="chatbot-window">
+  <div class="chatbot-header"><h4><i class="fas fa-robot"></i> Urban Bloom AI</h4><button class="chatbot-minimize"><i class="fas fa-minus"></i></button></div>
+  <div class="chatbot-messages"><div class="chat-msg bot">Hi! Need help or have a question? I'm here 24/7! 🌿</div><div class="chat-typing"><span>.</span><span>.</span><span>.</span></div></div>
+  <div class="chatbot-input"><input type="text" class="chat-input" placeholder="Ask me anything..."><button class="chat-send"><i class="fas fa-paper-plane"></i></button></div>
+</div>
+
+<script src="js/shared.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>

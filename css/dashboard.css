@@ -1,0 +1,333 @@
+/* ==========================================
+   URBAN BLOOM - DASHBOARD PAGE STYLES
+   ========================================== */
+
+/* Auth Gate Popup */
+.auth-gate-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(12px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-gate-box {
+  background: var(--cream);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: 50px 40px;
+  max-width: 440px;
+  width: 90%;
+  text-align: center;
+  box-shadow: var(--shadow-xl);
+  animation: modalPop 0.35s ease;
+}
+
+.auth-gate-box .gate-icon {
+  font-size: 3.5rem;
+  margin-bottom: 18px;
+}
+
+.auth-gate-box h2 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.auth-gate-box p {
+  font-size: 0.92rem;
+  color: var(--text-light);
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.auth-gate-btns {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.auth-gate-btns .btn { min-width: 140px; justify-content: center; }
+
+/* Dashboard Hero */
+.dash-hero {
+  padding: 130px 40px 50px;
+  background: linear-gradient(170deg, rgba(84,107,65,0.07) 0%, var(--cream) 60%);
+  position: relative;
+  overflow: hidden;
+}
+
+.dash-hero-bg .hero-circle {
+  position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.13;
+}
+.dash-hero-bg .c1 { width: 420px; height: 420px; background: #99AD7A; top: -100px; right: -60px; }
+.dash-hero-bg .c2 { width: 300px; height: 300px; background: #DCCCAC; bottom: -40px; left: -80px; }
+
+.dash-hero-content {
+  max-width: 1400px; margin: 0 auto; position: relative; z-index: 2;
+}
+
+.dash-welcome {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+
+.dash-avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: linear-gradient(135deg, #546B41, #99AD7A);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; font-weight: 800; font-family: 'Poppins', sans-serif;
+  box-shadow: 0 6px 20px rgba(84,107,65,0.25);
+}
+
+.dash-welcome-text h1 { font-size: 2rem; margin-bottom: 4px; }
+.dash-welcome-text p { color: var(--text-light); font-size: 0.95rem; }
+
+/* Plan badges */
+.plan-ultimate {
+  background: linear-gradient(135deg, #F2CC8F, #E6A84D, #F2CC8F);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.plan-pro { color: var(--primary); }
+
+.plan-badge-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 14px;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+.ultimate-label {
+  background: linear-gradient(135deg, rgba(242,204,143,0.2), rgba(230,168,77,0.15));
+  color: #B8860B;
+  border: 1px solid rgba(242,204,143,0.35);
+}
+
+.pro-label {
+  background: rgba(var(--secondary-rgb), 0.12);
+  color: var(--primary);
+  border: 1px solid var(--glass-border);
+}
+
+/* Dashboard Stats Row */
+.dash-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 20px; margin-top: 32px;
+}
+
+.dash-stat-card {
+  background: var(--glass-bg); backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border); border-radius: var(--radius-lg);
+  padding: 24px; display: flex; align-items: center; gap: 16px;
+  transition: var(--transition);
+}
+
+.dash-stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+.dash-stat-icon {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, rgba(84,107,65,0.1), rgba(153,173,122,0.18));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; color: var(--primary); flex-shrink: 0;
+}
+
+.dash-stat-info strong {
+  display: block; font-family: 'Poppins', sans-serif;
+  font-size: 1.4rem; color: var(--text-dark);
+}
+
+.dash-stat-info span { font-size: 0.8rem; color: var(--text-light); }
+
+/* Dashboard Tabs */
+.dash-tabs {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 32px; border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 0;
+}
+
+.dash-tab {
+  padding: 12px 24px; font-size: 0.88rem; font-weight: 600;
+  color: var(--text-light); cursor: pointer;
+  border-bottom: 2px solid transparent; transition: var(--transition);
+  font-family: 'Poppins', sans-serif; background: none; border-top: none;
+  border-left: none; border-right: none; display: inline-flex;
+  align-items: center; gap: 8px;
+}
+
+.dash-tab i { font-size: 0.82rem; }
+.dash-tab:hover { color: var(--primary); }
+.dash-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+.dash-tab-panel { display: none; }
+.dash-tab-panel.active { display: block; }
+
+/* My Garden */
+.garden-section-title {
+  font-size: 1.1rem; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.garden-section-title i { color: var(--secondary); }
+
+.garden-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  margin-bottom: 36px;
+}
+
+.garden-card {
+  background: var(--glass-bg); backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border); border-radius: var(--radius-lg);
+  overflow: hidden; transition: var(--transition);
+}
+
+.garden-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+.garden-card-img { height: 160px; overflow: hidden; }
+.garden-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.garden-card:hover .garden-card-img img { transform: scale(1.06); }
+
+.garden-card-body { padding: 16px; }
+.garden-card-body h4 { font-size: 0.95rem; margin-bottom: 6px; }
+.garden-card-body p { font-size: 0.8rem; color: var(--text-light); margin-bottom: 10px; }
+
+.garden-card-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.garden-tag {
+  padding: 3px 10px; border-radius: 50px; font-size: 0.7rem;
+  background: rgba(var(--secondary-rgb), 0.12); color: var(--primary); font-weight: 600;
+}
+
+.garden-empty {
+  grid-column: 1 / -1; text-align: center; padding: 50px; color: var(--text-light);
+}
+.garden-empty i { font-size: 2rem; margin-bottom: 12px; display: block; color: var(--soft); }
+
+
+
+/* Tasks */
+.tasks-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+}
+
+.task-card {
+  background: var(--glass-bg); backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border); border-radius: var(--radius-lg);
+  padding: 22px; display: flex; align-items: center; gap: 16px;
+  transition: var(--transition);
+}
+
+.task-card:hover { box-shadow: var(--shadow-sm); }
+
+.task-card.completed { opacity: 0.65; }
+.task-card.completed .task-check { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.task-check {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 2px solid var(--glass-border); display: flex;
+  align-items: center; justify-content: center; cursor: pointer;
+  transition: var(--transition); font-size: 0.9rem; color: transparent;
+  flex-shrink: 0; background: var(--glass-bg);
+}
+
+.task-card.completed .task-check { color: #fff; }
+.task-check:hover { border-color: var(--primary); }
+
+.task-info h4 { font-size: 0.92rem; margin-bottom: 4px; }
+.task-info p { font-size: 0.78rem; color: var(--text-light); }
+
+.task-reward {
+  margin-left: auto; font-size: 0.78rem; font-weight: 700;
+  color: var(--secondary); display: flex; align-items: center; gap: 4px;
+  white-space: nowrap;
+}
+
+.task-reward i { color: #F2CC8F; }
+
+/* Analytics */
+.analytics-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+}
+
+.chart-card {
+  background: var(--glass-bg); backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border); border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.chart-card h4 { font-size: 0.95rem; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+.chart-card h4 i { color: var(--secondary); }
+
+.chart-canvas-wrap { position: relative; width: 100%; height: 220px; }
+.chart-canvas-wrap canvas { width: 100% !important; height: 100% !important; }
+
+/* Weather Alerts */
+.weather-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  margin-top: 24px;
+}
+
+.weather-alert-card {
+  background: var(--glass-bg); backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border); border-radius: var(--radius-lg);
+  padding: 24px; text-align: center; transition: var(--transition);
+  position: relative; overflow: hidden;
+}
+
+.weather-alert-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+.weather-alert-card .alert-emoji { font-size: 2.5rem; margin-bottom: 12px; display: block; }
+.weather-alert-card h4 { font-size: 0.95rem; margin-bottom: 6px; }
+.weather-alert-card p { font-size: 0.8rem; color: var(--text-light); line-height: 1.5; }
+
+.alert-level {
+  display: inline-block; padding: 3px 12px; border-radius: 50px;
+  font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+  margin-top: 10px; letter-spacing: 0.04em;
+}
+
+.alert-level.warning { background: rgba(224,122,95,0.15); color: #E07A5F; }
+.alert-level.moderate { background: rgba(242,204,143,0.25); color: #B8860B; }
+.alert-level.low { background: rgba(153,173,122,0.2); color: #546B41; }
+
+.weather-alert-card.pulse-alert {
+  animation: alertPulse 2s ease-in-out infinite;
+}
+
+@keyframes alertPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(224,122,95,0); }
+  50% { box-shadow: 0 0 0 8px rgba(224,122,95,0.08); }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .dash-stats { grid-template-columns: repeat(2, 1fr); }
+  .garden-grid { grid-template-columns: repeat(2, 1fr); }
+  .wallet-grid { grid-template-columns: 1fr; }
+  .analytics-grid { grid-template-columns: 1fr; }
+  .weather-grid { grid-template-columns: repeat(2, 1fr); }
+  .tasks-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .dash-hero { padding: 100px 20px 30px; }
+  .dash-welcome-text h1 { font-size: 1.5rem; }
+  .dash-stats { grid-template-columns: 1fr; }
+  .garden-grid { grid-template-columns: 1fr; }
+  .dash-tabs { overflow-x: auto; flex-wrap: nowrap; }
+  .dash-tab { white-space: nowrap; padding: 10px 16px; font-size: 0.82rem; }
+  .weather-grid { grid-template-columns: 1fr; }
+  .wallet-actions { flex-direction: column; }
+  .conversion-box { flex-direction: column; }
+}

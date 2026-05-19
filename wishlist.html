@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Bloom - Wishlist</title>
+  <link rel="icon" href="Assets/UB-favicon.webp" type="image/webp">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/wishlist.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+<div class="loading-screen">
+  <div class="loading-logo"><img src="Assets/UB-Logo.webp" alt="Urban Bloom"></div>
+  <div class="loading-spinner"></div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><img src="Assets/UB-Logo.webp" alt="Urban Bloom" class="nav-logo-img"></a>
+    <div class="nav-links">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+      <a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+      <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+      <a href="tutorials.html"><i class="fas fa-play-circle"></i> Tutorials</a>
+      <a href="portfolio.html"><i class="fas fa-images"></i> Portfolio</a>
+      <a href="pricing.html"><i class="fas fa-tags"></i> Pricing</a>
+      <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-action-btn" title="Search"><i class="fas fa-search"></i></div>
+      <div class="nav-action-btn" title="Notifications"><i class="fas fa-bell"></i><span class="badge">3</span></div>
+      <a href="wishlist.html" class="nav-action-btn" title="Wishlist"><i class="fas fa-heart"></i><span class="badge wishlist-badge" style="display:none;">0</span></a>
+      <a href="cart.html" class="nav-action-btn" title="Cart"><i class="fas fa-shopping-cart"></i><span class="badge cart-badge">0</span></a>
+      <a href="dashboard.html" class="nav-action-btn" title="Profile"><i class="fas fa-user-circle"></i></a>
+      <div class="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+<div class="mobile-overlay"></div>
+<div class="mobile-nav">
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+  <a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+  <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+  <a href="tutorials.html"><i class="fas fa-play-circle"></i> Tutorials</a>
+  <a href="portfolio.html"><i class="fas fa-images"></i> Portfolio</a>
+  <a href="pricing.html"><i class="fas fa-tags"></i> Pricing</a>
+  <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+  <a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a>
+  <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+  <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+</div>
+
+<!-- Hero -->
+<section class="wl-hero">
+  <div class="wl-hero-content">
+    <span class="section-tag"><i class="fas fa-heart"></i> My Wishlist</span>
+    <h1>Saved <span class="gradient-text">Favorites</span></h1>
+    <p>Your curated collection of plants, seeds, and gardening essentials you love.</p>
+  </div>
+</section>
+
+<!-- Wishlist Content -->
+<section class="section" style="padding-top:40px;">
+
+  <!-- Stats bar -->
+  <div class="wl-stats-bar" id="wlStatsBar">
+    <div class="wl-stat"><i class="fas fa-heart"></i> <span id="wlCount">0</span> items saved</div>
+    <div class="wl-actions-bar">
+      <button class="btn btn-secondary" id="wlAddAllToCart"><i class="fas fa-cart-plus"></i> Add All to Cart</button>
+      <button class="btn btn-outline" id="wlClearAll" style="color:var(--text-light);border-color:var(--glass-border);"><i class="fas fa-trash-alt"></i> Clear Wishlist</button>
+    </div>
+  </div>
+
+  <!-- Wishlist Grid -->
+  <div class="wl-grid" id="wlGrid">
+    <!-- Rendered by JS -->
+  </div>
+
+  <!-- Empty State -->
+  <div class="wl-empty" id="wlEmpty" style="display:none;">
+    <div class="wl-empty-icon"><i class="far fa-heart"></i></div>
+    <h3>Your Wishlist is Empty</h3>
+    <p>Browse our shop and tap the <i class="far fa-heart"></i> icon on any product to save it here.</p>
+    <a href="shop.html" class="btn btn-primary" style="margin-top:16px;"><i class="fas fa-store"></i> Browse Shop</a>
+  </div>
+
+</section>
+
+<!-- You May Also Like -->
+<section class="section fade-in" id="suggestionsSection">
+  <div class="section-header">
+    <span class="section-tag"><i class="fas fa-sparkles"></i> Recommended</span>
+    <h2>You May Also Like</h2>
+    <p>Based on your wishlist, we think you'll love these.</p>
+  </div>
+  <div class="wl-suggestions-grid" id="wlSuggestions">
+    <!-- Rendered by JS -->
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo-wrap">
+        <img src="Assets/UB-favicon.webp" alt="UB" class="footer-favicon">
+        <img src="Assets/UB-Logo.webp" alt="Urban Bloom" class="footer-logo">
+      </div>
+      <p>Your AI-powered companion for smarter, greener, and more beautiful gardens.</p>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><a href="about.html">About</a><a href="services.html">Services</a><a href="shop.html">Shop</a><a href="tutorials.html">Tutorials</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a></div>
+    <div class="footer-col"><h4>Account</h4><a href="wishlist.html">Wishlist</a><a href="cart.html">Cart</a><a href="dashboard.html">Dashboard</a><a href="login.html">Login</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="contact.html">Help Center</a><a href="#">FAQ</a><a href="#">Privacy Policy</a></div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2025 Urban Bloom. All rights reserved. Made with 🌿 for plant lovers.</p></div>
+</footer>
+
+<!-- Chatbot -->
+<div class="chatbot-toggle"><i class="fas fa-comment-dots"></i></div>
+<div class="chatbot-window">
+  <div class="chatbot-header"><h4><i class="fas fa-robot"></i> Urban Bloom AI</h4><button class="chatbot-minimize"><i class="fas fa-minus"></i></button></div>
+  <div class="chatbot-messages"><div class="chat-msg bot">Looking at your wishlist? I can help you choose! 🌿</div><div class="chat-typing"><span>.</span><span>.</span><span>.</span></div></div>
+  <div class="chatbot-input"><input type="text" class="chat-input" placeholder="Ask me anything..."><button class="chat-send"><i class="fas fa-paper-plane"></i></button></div>
+</div>
+
+<script src="js/shared.js"></script>
+<script src="js/wishlist.js"></script>
+</body>
+</html>

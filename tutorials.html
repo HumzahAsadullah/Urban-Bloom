@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Bloom - Video Tutorials</title>
+  <link rel="icon" href="Assets/UB-favicon.webp" type="image/webp">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/tutorials.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div class="loading-screen">
+  <div class="loading-logo"><img src="Assets/UB-Logo.webp" alt="Urban Bloom"></div>
+  <div class="loading-spinner"></div>
+</div>
+
+
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><img src="Assets/UB-Logo.webp" alt="Urban Bloom" class="nav-logo-img"></a>
+    <div class="nav-links">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+      <a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+      <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+      <a href="tutorials.html" class="active"><i class="fas fa-play-circle"></i> Tutorials</a>
+      <a href="portfolio.html"><i class="fas fa-images"></i> Portfolio</a>
+      <a href="pricing.html"><i class="fas fa-tags"></i> Pricing</a>
+      <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-action-btn" title="Search"><i class="fas fa-search"></i></div>
+      <div class="nav-action-btn" title="Notifications"><i class="fas fa-bell"></i><span class="badge">3</span></div>
+      <a href="wishlist.html" class="nav-action-btn" title="Wishlist"><i class="fas fa-heart"></i><span class="badge wishlist-badge" style="display:none;">0</span></a>
+      <a href="cart.html" class="nav-action-btn" title="Cart"><i class="fas fa-shopping-cart"></i><span class="badge cart-badge">0</span></a>
+
+      <a href="dashboard.html" class="nav-action-btn" title="Profile"><i class="fas fa-user-circle"></i></a>
+
+      <div class="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-overlay"></div>
+<div class="mobile-nav">
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+  <a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+  <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+  <a href="tutorials.html"><i class="fas fa-play-circle"></i> Tutorials</a>
+  <a href="portfolio.html"><i class="fas fa-images"></i> Portfolio</a>
+  <a href="pricing.html"><i class="fas fa-tags"></i> Pricing</a>
+  <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+  <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+  <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+  <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+  <a href="signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+</div>
+
+<!-- Hero Banner -->
+<section class="tutorials-hero">
+  <div class="tutorials-hero-bg">
+    <div class="hero-circle c1"></div>
+    <div class="hero-circle c2"></div>
+    <div class="hero-circle c3"></div>
+  </div>
+  <div class="tutorials-hero-content">
+    <span class="section-tag"><i class="fas fa-play-circle"></i> Video Library</span>
+    <h1>Learn to Grow Like a <span class="gradient-text">Pro</span></h1>
+    <p>Master gardening with our premium video tutorials — from soil basics to advanced plant care, watering strategies, and AI-powered diagnostics.</p>
+    <div class="hero-stats-row">
+      <div class="hero-stat-pill glass-card">
+        <i class="fas fa-video"></i>
+        <div><strong id="totalVideos">17</strong><span>Tutorials</span></div>
+      </div>
+      <div class="hero-stat-pill glass-card">
+        <i class="fas fa-clock"></i>
+        <div><strong>18+</strong><span>Hours</span></div>
+      </div>
+      <div class="hero-stat-pill glass-card">
+        <i class="fas fa-users"></i>
+        <div><strong>5.2K</strong><span>Viewers</span></div>
+      </div>
+      <div class="hero-stat-pill glass-card">
+        <i class="fas fa-star"></i>
+        <div><strong>4.9</strong><span>Rating</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Search & Filter Bar -->
+<section class="section tutorials-controls-section">
+  <div class="tutorials-controls">
+    <div class="tutorials-search">
+      <i class="fas fa-search"></i>
+      <input type="text" id="tutorialSearch" placeholder="Search tutorials... e.g. watering, propagation, soil">
+    </div>
+    <div class="tutorials-sort">
+      <select id="tutorialSort">
+        <option value="newest">Newest First</option>
+        <option value="popular">Most Popular</option>
+        <option value="shortest">Shortest</option>
+        <option value="longest">Longest</option>
+        <option value="az">A — Z</option>
+      </select>
+    </div>
+  </div>
+  <div class="tutorials-categories" id="tutorialCategories">
+    <button class="tut-cat-btn active" data-cat="all"><i class="fas fa-border-all"></i> All</button>
+    <button class="tut-cat-btn" data-cat="beginner"><i class="fas fa-seedling"></i> Beginner</button>
+    <button class="tut-cat-btn" data-cat="watering"><i class="fas fa-tint"></i> Watering</button>
+    <button class="tut-cat-btn" data-cat="soil"><i class="fas fa-mountain"></i> Soil & Compost</button>
+    <button class="tut-cat-btn" data-cat="propagation"><i class="fas fa-cut"></i> Propagation</button>
+    <button class="tut-cat-btn" data-cat="indoor"><i class="fas fa-home"></i> Indoor Plants</button>
+    <button class="tut-cat-btn" data-cat="outdoor"><i class="fas fa-sun"></i> Outdoor</button>
+    <button class="tut-cat-btn" data-cat="disease"><i class="fas fa-bug"></i> Disease & Pests</button>
+    <button class="tut-cat-btn" data-cat="seasonal"><i class="fas fa-snowflake"></i> Seasonal Care</button>
+    <button class="tut-cat-btn" data-cat="advanced"><i class="fas fa-flask"></i> Advanced</button>
+  </div>
+</section>
+
+<!-- Featured / Now Playing -->
+<section class="section featured-video-section fade-in">
+  <div class="section-header">
+    <span class="section-tag"><i class="fas fa-fire"></i> Featured Tutorial</span>
+    <h2>Now Playing</h2>
+    <p>Our most popular lesson, hand-picked by our expert gardeners.</p>
+  </div>
+  <div class="featured-player-wrapper">
+    <div class="featured-player glass-card">
+      <div class="player-container" id="mainPlayer">
+        <iframe 
+          id="mainVideoFrame"
+          src="https://www.youtube.com/embed/IX3PxMbHUyM?rel=0" 
+          title="Featured Gardening Tutorial"
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen>
+        </iframe>
+        <div class="player-overlay" id="playerOverlay">
+          <button class="play-big-btn" id="playFeatured"><i class="fas fa-play"></i></button>
+        </div>
+      </div>
+      <div class="featured-meta">
+        <div class="featured-meta-left">
+          <h3 id="featuredTitle">The Ultimate Beginner's Guide To STARTING SEEDS Indoors</h3>
+          <div class="featured-tags">
+            <span class="ftag"><i class="fas fa-seedling"></i> Beginner</span>
+            <span class="ftag"><i class="fas fa-clock"></i> 25:30</span>
+            <span class="ftag"><i class="fas fa-eye"></i> 8.5K Views</span>
+            <span class="ftag"><i class="fas fa-calendar"></i> 2025</span>
+          </div>
+          <p id="featuredDesc">Everything beginners need to know about starting seeds indoors — from lighting and soil to transplanting. A perfect starting point for new gardeners!</p>
+        </div>
+        <div class="featured-meta-right">
+          <button class="meta-action-btn" id="likeFeatured"><i class="far fa-heart"></i> <span>2.3K</span></button>
+          <button class="meta-action-btn" id="saveFeatured"><i class="far fa-bookmark"></i> <span>Save</span></button>
+          <button class="meta-action-btn" id="shareFeatured"><i class="fas fa-share-alt"></i> <span>Share</span></button>
+        </div>
+      </div>
+    </div>
+    <!-- Up Next Sidebar -->
+    <div class="up-next-sidebar glass-card">
+      <h4><i class="fas fa-list"></i> Up Next</h4>
+      <div class="up-next-list" id="upNextList">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- All Tutorials Grid -->
+<section class="section tutorials-grid-section fade-in">
+  <div class="section-header">
+    <span class="section-tag"><i class="fas fa-th-large"></i> Full Library</span>
+    <h2>All Video Tutorials</h2>
+    <p>Browse our curated collection of expert gardening lessons.</p>
+  </div>
+  <div class="tutorials-grid" id="tutorialsGrid">
+    <!-- Populated by JS -->
+  </div>
+  <div class="tutorials-load-more">
+    <button class="btn btn-secondary" id="loadMoreTutorials"><i class="fas fa-plus-circle"></i> Load More Tutorials</button>
+  </div>
+  <div class="no-results" id="noResults" style="display:none;">
+    <i class="fas fa-search"></i>
+    <h3>No Tutorials Found</h3>
+    <p>Try changing your search term or selecting a different category.</p>
+  </div>
+</section>
+
+<!-- Learning Path Section -->
+<section class="section learning-paths-section fade-in">
+  <div class="section-header">
+    <span class="section-tag"><i class="fas fa-road"></i> Learning Paths</span>
+    <h2>Structured Courses</h2>
+    <p>Follow guided paths from beginner to expert level.</p>
+  </div>
+  <div class="learning-paths-grid">
+    <div class="path-card glass-card">
+      <div class="path-icon"><i class="fas fa-seedling"></i></div>
+      <div class="path-level beginner">Beginner</div>
+      <h3>Green Thumb Starter</h3>
+      <p>The complete beginner course. Learn to choose, plant, water, and care for your first 5 plants with confidence.</p>
+      <div class="path-info">
+        <span><i class="fas fa-video"></i> 8 Videos</span>
+        <span><i class="fas fa-clock"></i> 3.5 Hours</span>
+      </div>
+      <div class="path-progress">
+        <div class="path-bar"><div class="path-fill" style="width:0%"></div></div>
+        <span>0% Complete</span>
+      </div>
+      <button class="btn btn-primary path-start-btn" data-path="beginner"><i class="fas fa-play"></i> Start Path</button>
+    </div>
+    <div class="path-card glass-card">
+      <div class="path-icon" style="background:linear-gradient(135deg,rgba(153,173,122,0.2),rgba(84,107,65,0.15));"><i class="fas fa-leaf"></i></div>
+      <div class="path-level intermediate">Intermediate</div>
+      <h3>Plant Care Mastery</h3>
+      <p>Level up your skills with propagation, fertilizing schedules, disease diagnosis, and seasonal transitions.</p>
+      <div class="path-info">
+        <span><i class="fas fa-video"></i> 10 Videos</span>
+        <span><i class="fas fa-clock"></i> 5 Hours</span>
+      </div>
+      <div class="path-progress">
+        <div class="path-bar"><div class="path-fill" style="width:0%"></div></div>
+        <span>0% Complete</span>
+      </div>
+      <button class="btn btn-primary path-start-btn" data-path="intermediate"><i class="fas fa-play"></i> Start Path</button>
+    </div>
+    <div class="path-card glass-card">
+      <div class="path-icon" style="background:linear-gradient(135deg,rgba(220,204,172,0.3),rgba(84,107,65,0.2));"><i class="fas fa-crown"></i></div>
+      <div class="path-level advanced">Advanced</div>
+      <h3>Expert Greenhouse Pro</h3>
+      <p>Master hydroponics, grafting, rare plant care, greenhouse management, and commercial-scale techniques.</p>
+      <div class="path-info">
+        <span><i class="fas fa-video"></i> 6 Videos</span>
+        <span><i class="fas fa-clock"></i> 4 Hours</span>
+      </div>
+      <div class="path-progress">
+        <div class="path-bar"><div class="path-fill" style="width:0%"></div></div>
+        <span>0% Complete</span>
+      </div>
+      <button class="btn btn-primary path-start-btn" data-path="advanced"><i class="fas fa-play"></i> Start Path</button>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Tips Carousel -->
+<section class="section quick-tips-section fade-in">
+  <div class="section-header">
+    <span class="section-tag"><i class="fas fa-bolt"></i> Quick Tips</span>
+    <h2>60-Second Plant Hacks</h2>
+    <p>Fast, practical tips you can apply right now in your garden.</p>
+  </div>
+  <div class="tips-carousel-wrapper">
+    <button class="carousel-arrow left" id="tipsPrev"><i class="fas fa-chevron-left"></i></button>
+    <div class="tips-carousel" id="tipsCarousel">
+      <!-- populated by JS -->
+    </div>
+    <button class="carousel-arrow right" id="tipsNext"><i class="fas fa-chevron-right"></i></button>
+  </div>
+</section>
+
+<!-- Bookmarked / Saved Videos -->
+<section class="section saved-section fade-in">
+  <div class="section-header">
+    <span class="section-tag"><i class="fas fa-bookmark"></i> My Library</span>
+    <h2>Saved Tutorials</h2>
+    <p>Your bookmarked videos for later viewing.</p>
+  </div>
+  <div class="saved-grid" id="savedGrid">
+    <div class="empty-saved" id="emptySaved">
+      <i class="far fa-bookmark"></i>
+      <h4>No Saved Tutorials Yet</h4>
+      <p>Bookmark tutorials by clicking the <i class="far fa-bookmark"></i> icon on any video card.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter / CTA -->
+<section class="tutorials-cta fade-in">
+  <div class="tutorials-cta-content">
+    <div class="cta-emoji">🎬</div>
+    <h2>Never Miss a New Tutorial</h2>
+    <p>Subscribe and we'll notify you whenever a fresh gardening lesson drops. Plus, earn <strong>0.5 coins</strong> for each tutorial you complete!</p>
+    <div class="cta-subscribe">
+      <input type="email" id="ctaEmail" placeholder="Enter your email...">
+      <button class="btn btn-primary" id="subscribeBtn"><i class="fas fa-bell"></i> Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo-wrap">
+        <img src="Assets/UB-favicon.webp" alt="UB" class="footer-favicon">
+        <img src="Assets/UB-Logo.webp" alt="Urban Bloom" class="footer-logo">
+      </div>
+      <p>Your AI-powered companion for smarter, greener, and more beautiful gardens. Growing the future, one plant at a time.</p>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Services</a>
+      <a href="shop.html">Shop</a>
+      <a href="tutorials.html">Tutorials</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Tutorials</h4>
+      <a href="tutorials.html">All Videos</a>
+      <a href="tutorials.html">Beginner Path</a>
+      <a href="tutorials.html">Watering Guide</a>
+      <a href="tutorials.html">Disease & Pests</a>
+      <a href="tutorials.html">Seasonal Care</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="contact.html">Help Center</a>
+      <a href="contact.html">FAQ</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="login.html">My Account</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Urban Bloom. All rights reserved. Made with 🌿 for plant lovers.</p>
+  </div>
+</footer>
+
+<!-- Video Lightbox Modal -->
+<div class="modal-overlay" id="videoModal">
+  <div class="modal-box video-modal-box">
+    <button class="modal-close" id="closeVideoModal"><i class="fas fa-times"></i></button>
+    <div class="video-modal-player">
+      <iframe id="modalVideoFrame" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="video-modal-info">
+      <h3 id="modalVideoTitle"></h3>
+      <p id="modalVideoDesc"></p>
+      <div class="video-modal-actions">
+        <button class="meta-action-btn modal-like-btn"><i class="far fa-heart"></i> Like</button>
+        <button class="meta-action-btn modal-save-btn"><i class="far fa-bookmark"></i> Save</button>
+        <button class="meta-action-btn modal-share-btn"><i class="fas fa-share-alt"></i> Share</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Chatbot -->
+<div class="chatbot-toggle"><i class="fas fa-comment-dots"></i></div>
+<div class="chatbot-window">
+  <div class="chatbot-header">
+    <h4><i class="fas fa-robot"></i> Urban Bloom AI</h4>
+    <button class="chatbot-minimize"><i class="fas fa-minus"></i></button>
+  </div>
+  <div class="chatbot-messages">
+    <div class="chat-msg bot">Hey there! 🎬 Want a tutorial recommendation? Tell me what you'd like to learn about gardening!</div>
+    <div class="chat-typing"><span>.</span><span>.</span><span>.</span></div>
+  </div>
+  <div class="chatbot-input">
+    <input type="text" class="chat-input" placeholder="Ask about tutorials, plant care...">
+    <button class="chat-send"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<script src="js/shared.js"></script>
+<script src="js/tutorials.js"></script>
+</body>
+</html>

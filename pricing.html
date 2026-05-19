@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Bloom - Pricing</title>
+  <link rel="icon" href="Assets/UB-favicon.webp" type="image/webp">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/pricing.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div class="loading-screen">
+  <div class="loading-logo"><img src="Assets/UB-Logo.webp" alt="Urban Bloom"></div>
+  <div class="loading-spinner"></div>
+</div>
+
+
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><img src="Assets/UB-Logo.webp" alt="Urban Bloom" class="nav-logo-img"></a>
+    <div class="nav-links">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+      <a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+      <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+      <a href="tutorials.html"><i class="fas fa-play-circle"></i> Tutorials</a>
+      <a href="portfolio.html"><i class="fas fa-images"></i> Portfolio</a>
+      <a href="pricing.html" class="active"><i class="fas fa-tags"></i> Pricing</a>
+      <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-action-btn" title="Search"><i class="fas fa-search"></i></div>
+      <div class="nav-action-btn" title="Notifications"><i class="fas fa-bell"></i><span class="badge">3</span></div>
+      <a href="wishlist.html" class="nav-action-btn" title="Wishlist"><i class="fas fa-heart"></i><span class="badge wishlist-badge" style="display:none;">0</span></a>
+      <a href="cart.html" class="nav-action-btn" title="Cart"><i class="fas fa-shopping-cart"></i><span class="badge cart-badge">0</span></a>
+
+      <a href="dashboard.html" class="nav-action-btn" title="Profile"><i class="fas fa-user-circle"></i></a>
+
+      <div class="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-overlay"></div>
+<div class="mobile-nav">
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+  <a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+  <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+  <a href="tutorials.html"><i class="fas fa-play-circle"></i> Tutorials</a>
+  <a href="portfolio.html"><i class="fas fa-images"></i> Portfolio</a>
+  <a href="pricing.html"><i class="fas fa-tags"></i> Pricing</a>
+  <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+  <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+  <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+</div>
+
+<!-- Hero -->
+<section class="pricing-hero">
+  <div class="pricing-hero-bg">
+    <div class="hero-circle c1"></div>
+    <div class="hero-circle c2"></div>
+  </div>
+  <span class="section-tag"><i class="fas fa-tags"></i> Pricing Plans</span>
+  <h1>Choose Your <span class="gradient-text">Garden Plan</span></h1>
+  <p>From hobbyist to professional — find the perfect plan to supercharge your green journey.</p>
+
+  <div class="pricing-toggle">
+    <span class="monthly-label active-toggle">Monthly</span>
+    <div class="toggle-switch">
+      <div class="toggle-knob"></div>
+    </div>
+    <span class="yearly-label">Yearly</span>
+    <span class="save-badge">Save 25%</span>
+  </div>
+</section>
+
+<!-- Pricing Cards -->
+<section class="section fade-in">
+  <div class="pricing-cards">
+
+    <!-- Free -->
+    <div class="pricing-card">
+      <div class="plan-icon"><i class="fas fa-seedling"></i></div>
+      <h3 class="plan-name">Free</h3>
+      <p class="plan-desc">Perfect for casual plant lovers getting started with gardening.</p>
+      <div class="plan-price" id="priceFree">
+        <span class="currency">PKR </span><span class="amount">0</span><span class="period"> /month</span>
+      </div>
+      <ul class="plan-features">
+        <li><i class="fas fa-check"></i> Browse all products</li>
+        <li><i class="fas fa-check"></i> Basic plant care tips</li>
+        <li><i class="fas fa-check"></i> AI chatbot (5 queries/day)</li>
+        <li><i class="fas fa-check"></i> 1 plant health check/month</li>
+        <li><i class="fas fa-check"></i> Community access</li>
+        <li class="disabled"><i class="fas fa-times"></i> Coin rewards system</li>
+        <li class="disabled"><i class="fas fa-times"></i> Weather alerts</li>
+        <li class="disabled"><i class="fas fa-times"></i> Premium tutorials</li>
+        <li class="disabled"><i class="fas fa-times"></i> Priority support</li>
+      </ul>
+      <button class="btn btn-outline plan-btn plan-select-btn" data-plan="free"><i class="fas fa-leaf"></i> Get Started Free</button>
+    </div>
+
+    <!-- Pro (Featured) -->
+    <div class="pricing-card featured">
+      <div class="popular-badge"><i class="fas fa-fire"></i> Most Popular</div>
+      <div class="plan-icon"><i class="fas fa-leaf"></i></div>
+      <h3 class="plan-name">Pro Gardener</h3>
+      <p class="plan-desc">For dedicated plant parents who want full AI tools and coin rewards.</p>
+      <div class="plan-price" id="pricePro">
+        <span class="currency">PKR </span><span class="amount">1,999</span><span class="period"> /month</span>
+      </div>
+      <ul class="plan-features">
+        <li><i class="fas fa-check"></i> Everything in Free</li>
+        <li><i class="fas fa-check"></i> Unlimited AI chatbot</li>
+        <li><i class="fas fa-check"></i> 10 plant health checks/month</li>
+        <li><i class="fas fa-check"></i> <strong>Coin rewards system</strong></li>
+        <li><i class="fas fa-check"></i> Weather alerts</li>
+        <li><i class="fas fa-check"></i> Premium tutorials access</li>
+        <li><i class="fas fa-check"></i> Garden analytics dashboard</li>
+        <li><i class="fas fa-check"></i> <strong>3 coins welcome bonus</strong></li>
+        <li class="disabled"><i class="fas fa-times"></i> Priority support</li>
+      </ul>
+      <button class="btn btn-primary plan-btn plan-select-btn" data-plan="pro"><i class="fas fa-crown"></i> Get Pro Plan</button>
+    </div>
+
+    <!-- Ultimate -->
+    <div class="pricing-card">
+      <div class="plan-icon"><i class="fas fa-crown"></i></div>
+      <h3 class="plan-name">Ultimate Greenhouse</h3>
+      <p class="plan-desc">The complete experience for serious growers and commercial gardeners.</p>
+      <div class="plan-price" id="priceUltimate">
+        <span class="currency">PKR </span><span class="amount">4,999</span><span class="period"> /month</span>
+      </div>
+      <ul class="plan-features">
+        <li><i class="fas fa-check"></i> Everything in Pro</li>
+        <li><i class="fas fa-check"></i> <strong>Unlimited</strong> health checks</li>
+        <li><i class="fas fa-check"></i> <strong>8 coins welcome bonus</strong></li>
+        <li><i class="fas fa-check"></i> Priority 24/7 support</li>
+        <li><i class="fas fa-check"></i> Early access to new features</li>
+        <li><i class="fas fa-check"></i> Commercial garden tools</li>
+        <li><i class="fas fa-check"></i> Exclusive expert webinars</li>
+        <li><i class="fas fa-check"></i> Custom growth reports</li>
+        <li><i class="fas fa-check"></i> <strong>Free delivery on all orders</strong></li>
+      </ul>
+      <button class="btn btn-outline plan-btn plan-select-btn" data-plan="ultimate"><i class="fas fa-rocket"></i> Go Ultimate</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Coin Rules Info -->
+<section class="section fade-in">
+  <div class="coin-info-section">
+    <div class="coin-info-grid">
+      <div class="coin-info-text">
+        <span class="section-tag"><i class="fas fa-coins"></i> Coin System</span>
+        <h3>How Coins Work</h3>
+        <p>Urban Bloom coins give you real discounts on your purchases. Earn them through tasks, subscriptions, and tutorials — then spend them at checkout.</p>
+        <ul class="coin-rules-list">
+          <li><i class="fas fa-check-circle"></i> Minimum purchase: <strong>PKR 5,000</strong> to use coins</li>
+          <li><i class="fas fa-check-circle"></i> <strong>1 coin</strong> allowed per every <strong>PKR 5,000</strong> spent</li>
+          <li><i class="fas fa-check-circle"></i> Task coins: <strong>0.5 coins</strong> per completed task</li>
+          <li><i class="fas fa-check-circle"></i> Convert: <strong>100 coins = PKR 1,000</strong> (min 100 coins)</li>
+          <li><i class="fas fa-check-circle"></i> Earn coins: daily tasks, subscriptions, tutorials</li>
+          <li><i class="fas fa-check-circle"></i> Items under <strong>PKR 1,000</strong> earn <strong>no coins</strong></li>
+          <li><i class="fas fa-check-circle"></i> Coins never expire!</li>
+        </ul>
+      </div>
+      <div class="coin-visual">
+        <div class="coin-example-card glass-card">
+          <h4><i class="fas fa-coins"></i> Earning Coins</h4>
+          <div class="coin-example-row"><span>Complete 1 daily task</span><span>+0.5 coins</span></div>
+          <div class="coin-example-row"><span>Complete all 6 tasks</span><span>+3 coins/day</span></div>
+          <div class="coin-example-row"><span>Reach 100 coins</span><span>= PKR 1,000</span></div>
+          <div class="coin-example-row"><span><strong>200 coins</strong></span><span><strong>= PKR 2,000</strong></span></div>
+        </div>
+        <div class="coin-example-card glass-card">
+          <h4><i class="fas fa-receipt"></i> Using Coins at Checkout</h4>
+          <div class="coin-example-row"><span>Min purchase</span><span>PKR 5,000</span></div>
+          <div class="coin-example-row"><span>1 coin per PKR 5,000</span><span>= PKR 1,000 off</span></div>
+          <div class="coin-example-row"><span>PKR 15,000 order</span><span>max 3 coins</span></div>
+          <div class="coin-example-row"><span><strong>Discount</strong></span><span style="color:#E07A5F;"><strong>-PKR 3,000</strong></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Comparison Table -->
+<section class="section fade-in">
+  <div class="section-header">
+    <span class="section-tag"><i class="fas fa-table"></i> Compare</span>
+    <h2>Feature Comparison</h2>
+    <p>See exactly what's included in every plan.</p>
+  </div>
+  <div class="comparison-section">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Free</th>
+          <th class="featured-col">Pro Gardener</th>
+          <th>Ultimate Greenhouse</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Browse Products</td><td class="check">✓</td><td class="featured-col check">✓</td><td class="check">✓</td></tr>
+        <tr><td>AI Chatbot</td><td>5/day</td><td class="featured-col check">Unlimited</td><td class="check">Unlimited</td></tr>
+        <tr><td>Plant Health Checks</td><td>1/month</td><td class="featured-col">10/month</td><td class="check">Unlimited</td></tr>
+        <tr><td>Coin Rewards</td><td class="cross">✗</td><td class="featured-col check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Welcome Coins Bonus</td><td class="cross">—</td><td class="featured-col">3 coins</td><td>8 coins</td></tr>
+        <tr><td>Weather Alerts</td><td class="cross">✗</td><td class="featured-col check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Premium Tutorials</td><td class="cross">✗</td><td class="featured-col check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Garden Analytics</td><td class="cross">✗</td><td class="featured-col check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Priority Support</td><td class="cross">✗</td><td class="featured-col cross">✗</td><td class="check">24/7</td></tr>
+        <tr><td>Expert Webinars</td><td class="cross">✗</td><td class="featured-col cross">✗</td><td class="check">✓</td></tr>
+        <tr><td>Free Delivery</td><td class="cross">✗</td><td class="featured-col cross">✗</td><td class="check">All Orders</td></tr>
+        <tr><td>Custom Reports</td><td class="cross">✗</td><td class="featured-col cross">✗</td><td class="check">✓</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section fade-in">
+  <div class="section-header">
+    <span class="section-tag"><i class="fas fa-question-circle"></i> FAQ</span>
+    <h2>Pricing Questions</h2>
+  </div>
+  <div class="faq-grid">
+    <div class="faq-item">
+      <div class="faq-question"><span>Can I switch plans anytime?</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">Yes! You can upgrade or downgrade your plan at any time. Changes take effect immediately and are prorated for the remaining billing period.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question"><span>How do coin discounts work at checkout?</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">You need a minimum cart of PKR 5,000 to use coins. You can apply 1 coin per every PKR 5,000 in your cart. Each coin gives PKR 1,000 off. For example, a PKR 10,000 order allows max 2 coins = PKR 2,000 discount.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question"><span>Do coins expire?</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">No! Your coins never expire. They stay in your wallet until you use them or convert them back to PKR balance.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question"><span>Is there a free trial for Pro or Ultimate?</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">We offer a 7-day free trial for Pro Gardener. Ultimate Greenhouse comes with a 3-day trial. No credit card required to start.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question"><span>What payment methods do you accept?</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">We accept Visa, MasterCard, JazzCash, Easypaisa, and bank transfers. All payments are processed securely.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question"><span>Can I cancel my subscription?</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">Absolutely. Cancel anytime from your dashboard. You'll keep access until the end of your billing period. No cancellation fees.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section fade-in" style="background:linear-gradient(135deg,#FFB347,#E8961E);padding:80px 40px;text-align:center;position:relative;overflow:hidden;">
+  <div style="max-width:600px;margin:0 auto;position:relative;z-index:1;">
+    <h2 style="font-size:2rem;color:#fff;margin-bottom:14px;">Still Deciding?</h2>
+    <p style="color:rgba(255,255,255,0.72);margin-bottom:28px;font-size:1rem;">Start free and upgrade whenever you're ready. Your garden can't wait! 🌿</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="signup.html" class="btn btn-primary"><i class="fas fa-user-plus"></i> Create Free Account</a>
+      <a href="contact.html" class="btn btn-outline" style="color:#fff;border-color:#fff;"><i class="fas fa-envelope"></i> Contact Sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- Plan Payment Modal -->
+<div class="modal-overlay" id="planPaymentModal">
+  <div class="modal-box">
+    <button class="modal-close" id="closePlanPayment"><i class="fas fa-times"></i></button>
+    <div id="planPaymentForm">
+      <h3 style="margin-bottom:6px;text-align:center;"><i class="fas fa-crown" style="color:var(--secondary);"></i> Subscribe</h3>
+      <p style="text-align:center;font-size:0.88rem;color:var(--text-light);margin-bottom:20px;" id="planPaymentLabel">Pro Plan (Monthly)</p>
+      <div style="text-align:center;margin-bottom:20px;">
+        <span style="font-family:'Poppins',sans-serif;font-size:1.8rem;font-weight:800;color:var(--primary);" id="planPaymentAmount">PKR 1,999</span>
+      </div>
+      <div class="form-group"><label>Card Number</label><input type="text" id="planCardNumber" placeholder="1234 5678 9012 3456" maxlength="19"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="form-group"><label>Expiry Date</label><input type="text" id="planExpiry" placeholder="MM/YY" maxlength="5"></div>
+        <div class="form-group"><label>CVV</label><input type="text" id="planCvv" placeholder="123" maxlength="3"></div>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" id="planPayEmail" placeholder="your@email.com"></div>
+      <button class="btn btn-primary btn-full" id="confirmPlanPayment"><i class="fas fa-check"></i> Confirm Payment</button>
+    </div>
+    <div id="planPaymentSuccess" style="display:none;text-align:center;">
+      <div style="font-size:4rem;margin-bottom:16px;">✅</div>
+      <h3>Subscription Active!</h3>
+      <p style="color:var(--text-light);margin:12px 0;">Your plan is now active. Enjoy premium features!</p>
+      <div class="glass-card" style="margin:20px 0;padding:20px;text-align:left;">
+        <h4 style="margin-bottom:8px;"><i class="fas fa-file-invoice"></i> Invoice</h4>
+        <div class="summary-row"><span>Order ID</span><span id="planOrderId"></span></div>
+        <div class="summary-row"><span>Amount</span><span id="planInvoiceAmount"></span></div>
+        <div class="summary-row"><span>Coins Earned</span><span id="planCoinsEarned" style="color:var(--secondary);"></span></div>
+        <div class="summary-row"><span>Date</span><span id="planInvoiceDate"></span></div>
+      </div>
+      <a href="dashboard.html" class="btn btn-primary"><i class="fas fa-tachometer-alt"></i> Go to Dashboard</a>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo-wrap">
+        <img src="Assets/UB-favicon.webp" alt="UB" class="footer-favicon">
+        <img src="Assets/UB-Logo.webp" alt="Urban Bloom" class="footer-logo">
+      </div>
+      <p>Your AI-powered companion for smarter, greener, and more beautiful gardens.</p>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Services</a>
+      <a href="shop.html">Shop</a>
+      <a href="tutorials.html">Tutorials</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="services.html">Plant Health Check</a>
+      <a href="services.html">Seed Analyzer</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="portfolio.html">Portfolio</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="contact.html">Help Center</a>
+      <a href="contact.html">FAQ</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="login.html">My Account</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Urban Bloom. All rights reserved. Made with 🌿 for plant lovers.</p>
+  </div>
+</footer>
+
+<!-- Chatbot -->
+<div class="chatbot-toggle"><i class="fas fa-comment-dots"></i></div>
+<div class="chatbot-window">
+  <div class="chatbot-header">
+    <h4><i class="fas fa-robot"></i> Urban Bloom AI</h4>
+    <button class="chatbot-minimize"><i class="fas fa-minus"></i></button>
+  </div>
+  <div class="chatbot-messages">
+    <div class="chat-msg bot">Hi! 🌿 Curious about our plans? Ask me about pricing, coins, or features!</div>
+    <div class="chat-typing"><span>.</span><span>.</span><span>.</span></div>
+  </div>
+  <div class="chatbot-input">
+    <input type="text" class="chat-input" placeholder="Ask about pricing...">
+    <button class="chat-send"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<script src="js/shared.js"></script>
+<script src="js/pricing.js"></script>
+</body>
+</html>
